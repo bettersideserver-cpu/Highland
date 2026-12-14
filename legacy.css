@@ -1,0 +1,127 @@
+.legacy {height:340svh; background:#151515; color:white}
+.legacy-stage {
+  position:sticky; top:0; height:100svh; min-height:395px; overflow:hidden;
+  --bar:var(--header-height);
+  font-family:var(--serif);
+}
+.legacy-art,.legacy-stage::after {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:56% center;
+}
+.legacy {overflow:clip}
+.legacy-art {opacity:0;transition:opacity .58s ease;pointer-events:none}
+.legacy-art.active {opacity:1}
+.legacy-art:last-of-type {object-position:32% center;filter:brightness(.64)}
+
+.residences {background-color:white}
+.legacy-stage::after {
+  content:""; pointer-events:none;
+  background:linear-gradient(0deg,#000a,transparent 23%),linear-gradient(90deg,#090e11a6,transparent 68%);
+}
+.legacy-copy,.legacy-controls {position:absolute;z-index:1;left:6%}
+.legacy-copy {top:calc(var(--bar) + (100% - var(--bar)) * .135);text-shadow:0 1px 8px #0004}
+.legacy-copy p {font-size:clamp(12px,1.15vw,26px);text-transform:uppercase;letter-spacing:.37em;margin:0 0 1.6vw .45vw}
+.legacy-copy h1 {font:400 min(4.1vw,7.7svh)/1.04 var(--serif);text-transform:uppercase;letter-spacing:.025em;margin:0}
+.legacy-copy h1 span,.legacy-copy h1 em {display:block}
+.legacy-copy h1 em {text-transform:none;font:italic 1.72em/1.13 var(--serif);letter-spacing:-.055em;margin:0 0 .24em -.05em}
+.legacy-controls {bottom:2.4%;right:2.8%;left:7.2%;display:flex;align-items:flex-start;gap:8vw;--size:clamp(38px,2.55vw,60px)}
+.decades {flex:1;display:flex;justify-content:space-between;position:relative}
+.decades::before {content:"";position:absolute;top:calc(var(--size)/2);left:0;right:-5.5vw;height:1px;background:#fffb}
+.decades button {position:relative;width:0;display:flex;justify-content:center;align-items:center;flex-direction:column;white-space:nowrap;letter-spacing:.1em;font:400 clamp(15px,1.25vw,28px)/1.2 var(--serif)}
+.decades button::before {content:"";box-sizing:border-box;width:7px;height:7px;border-radius:50%;background:white;margin:calc((var(--size) - 7px)/2) 0;transition:transform .35s}
+.decades button::after {content:"";position:absolute;inset:0 -30px}
+.decades button[aria-pressed=true]::before {background:#141414;border:1px solid white;transform:scale(2.6)}
+.decades button:hover::after,.decades button:focus-visible::after {border-bottom:1px solid}
+.legacy-arrows {display:flex;gap:1.4vw}
+.legacy-arrows button {border:1.5px solid;border-radius:50%;width:var(--size);height:var(--size);display:grid;place-items:center}
+.legacy-arrows svg {width:56%;stroke:currentColor;stroke-width:1.6;fill:none}
+.legacy-arrows button:hover {background:white;color:#192522}
+@media(max-aspect-ratio:1/1){
+ .legacy-art {object-position:61% center}
+ .legacy-stage::after {background:linear-gradient(0deg,#000c,transparent 35%),linear-gradient(165deg,#000c,transparent 78%)}
+ .legacy-copy {top:calc(var(--bar) + 9svh)}
+ .legacy-copy p {font-size:clamp(10px,2.5vw,16px);margin-bottom:5vw}
+ .legacy-copy h1 {font-size:7.6vw}
+ .legacy-controls {left:10%;right:10%;display:grid;gap:22px;bottom:4%}
+ .legacy-arrows {justify-content:center;gap:24px}
+ .decades::before {right:0}
+ .decades button {font-size:clamp(13px,3vw,18px)}
+ .decades button::after {inset:0 -7vw}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .legacy-copy {top:90px}
+ .legacy-copy h1 {font-size:6.6svh}
+}
+@media(prefers-reduced-motion:no-preference){
+
+}
+@media(prefers-reduced-motion:reduce){
+ .legacy {height:auto}
+ .legacy-art,.decades button::before {transition:none}
+}
+.decades button {width:60px;margin-inline:-30px}
+.decades button::after {inset:0}
+.legacy-copy h1 em {font-size:1.59em}
+@media(max-aspect-ratio:1/1){
+ .legacy-art {object-position:46% center}
+ .decades button {width:18vw;margin-inline:-9vw}
+ .legacy-copy h1 em {font-size:1.5em}
+}
+
+:root {--serif:"Cormorant Garamond",Georgia,serif;--sans:Poppins,"Segoe UI",sans-serif}
+body,.company-nav button,.company-nav a,.story .status,.story .eyebrow,.legacy-copy p,.decades button,.preview-next span {font-family:var(--sans)}
+.legacy-copy p {font-size:clamp(10px,.88vw,18px);letter-spacing:.28em;margin:0 0 1.5em}
+.legacy-copy h1,.legacy-copy h1 em,.story h2 {font-weight:500}
+.legacy-copy h1 em {letter-spacing:-.04em;font-size:1.46em}
+.decades button {font-size:clamp(12px,.93vw,19px);letter-spacing:.06em}
+.decades button[aria-pressed=true] {font-weight:500}
+.project-copy h2 small,.design-copy em,.elevation-caption em {font:italic 500 .93em/1.05 var(--serif)}
+@media(max-aspect-ratio:1/1) {
+ .legacy-art {object-position:58% center}
+ .legacy-copy h1 em {font-size:1.34em}
+}
+@media(prefers-reduced-motion:no-preference){
+ .legacy-art.active {animation:approach 6s ease-out both}
+ @keyframes approach {from {scale:1.045} to {scale:1}}
+}
+.legacy-art:last-of-type.active {animation:none;transform:scale(1.2)}
+.legacy-stage:has(.legacy-art:last-of-type.active)::after {background:linear-gradient(0deg,#000a,transparent 37%),linear-gradient(90deg,#090e11a6,transparent 68%)}
+.residences.joining .facade {
+  top:var(--fly-top);left:var(--fly-left);height:var(--fly-height);bottom:auto;
+  pointer-events:none;
+}
+.joining .facade::before {
+  content:"";position:absolute;inset:0;z-index:3;
+  background:linear-gradient(0deg,#000a,transparent 37%),linear-gradient(90deg,#090e11a6,transparent 68%),#0005;
+  opacity:var(--shade);
+}
+.joining .gallery figcaption,.joining .preview-next {opacity:var(--details)}
+.joining .gallery {pointer-events:var(--gallery-input,none)}
+.joining .project-copy {
+  opacity:var(--copy-in);
+  translate:calc(-50% * var(--shade)) 0;
+  scale:calc(1 - var(--shade));
+}
+.legacy:has(+ .project-hold > .joining) {background:white;overflow:visible}
+.legacy:has(+ .project-hold > .joining) .legacy-stage {
+  z-index:2;
+  pointer-events:none;
+  translate:0 max(0px,var(--pin));
+  opacity:var(--legend);
+}
+.joining .gallery {background:white}
+.joining .facade {overflow:clip}
+@media(max-width:740px){
+  .joining .project-copy {translate:0 calc(-50% * var(--shade))}
+}
+
+.joining .facts {opacity:var(--details)}
+
+/* The extra scroll distance stays inside the sticky element's parent. */
+@media (prefers-reduced-motion:no-preference) {
+  .project-hold::after {content:""; display:block; height:clamp(180px,42svh,560px)}
+  .project-hold > .residences {position:sticky; top:var(--header-height); min-height:calc(100svh - var(--header-height)); grid-template-rows:1fr auto}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:740px) {
+  .project-hold::after {height:24svh}
+  .project-hold .gallery {flex-grow:1}
+}
