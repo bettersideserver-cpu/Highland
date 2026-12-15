@@ -1,0 +1,88 @@
+.light-story {
+  background:#102923;
+  color:white;
+  --night:0;
+  --dusk:0;
+  --x:0%;
+  --y:89.7%;
+  --light:#f4d7a1;
+}
+.light-stage {
+  height:calc(100svh - var(--bar));
+  min-height:445px;
+  overflow:hidden;
+  isolation:isolate;
+  position:relative;
+  background:#122923;
+}
+@media(min-height:600px) and (prefers-reduced-motion:no-preference) {
+  .light-story {height:205svh}
+  .light-stage {position:sticky;top:var(--bar)}
+}
+.panorama,.panorama img,.panorama:after,.light-stage:before{
+  position:absolute;inset:0;width:100%;height:100%;
+}
+
+.panorama {opacity:var(--arrival,1);z-index:-2;transform:scale(var(--drift,1));transform-origin:50% 55%}
+.panorama img {object-fit:cover;object-position:50% 51%}
+.panorama img+img {opacity:var(--night)}
+.panorama:after {
+  content:"";opacity:var(--dusk);mix-blend-mode:hard-light;
+  background:linear-gradient(#8d6d9b 0%,#ffbd6d 21%,#c28564 38%,#87545f 75%);
+}
+.light-stage:before {
+  content:"";z-index:-1;
+  background:linear-gradient(180deg,#0c222215,transparent 35%,#0919190a 50%,#07171572 69%,#061513ec 100%);
+}
+.light-base {
+  position:absolute;inset:auto var(--edge) 4.4% var(--edge);
+  display:grid;grid-template-columns:1fr min(37vw,730px);gap:2.5svh 4vw;
+  align-items:end;
+}
+.light-title .label{color:white;text-shadow:0 1px 6px #0006}
+.light-title h2{display:grid;margin:.15em 0 0 -.035em;font-size:min(7.8vw,13svh);line-height:1.1;font-style:italic}
+.light-title h2 span{grid-area:1/1;pointer-events:none}
+.light-base small {
+  grid-column:1/-1;border-top:1px solid #ffffff47;padding-top:1.45em;
+  font-size:clamp(10px,.72vw,14px);letter-spacing:.065em;color:#ffffffce;font-weight:300;
+}
+.light-dial{padding-bottom:.3vw}
+.orbit{position:relative;margin:0 2em;aspect-ratio:500/68}
+.orbit svg,.orbit input{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit path{fill:none;stroke-width:1;vector-effect:non-scaling-stroke}
+.skyline{stroke:#fff8}
+.trail{stroke:var(--light);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--night))}
+.orb{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:15px;aspect-ratio:1;border-radius:50%;background:var(--light);box-shadow:0 0 18px 4px #ffd7956b,0 0 0 7px #fffcac1c;outline:1px solid #fff7;outline-offset:6px;pointer-events:none}
+.orbit input{cursor:ew-resize;opacity:0;margin:0;inset:-14px -10px;width:calc(100% + 20px);height:calc(100% + 28px);touch-action:pan-y}
+.orbit:focus-within .orb{outline-color:white;outline-width:2px}
+.times,.times button{display:flex;align-items:center}
+.times{justify-content:space-between;margin-top:10px}
+.times button{gap:.8em;min-height:42px;text-transform:uppercase;letter-spacing:.2em;font-size:clamp(10px,.78vw,16px);opacity:.78;transition:color .35s,opacity .35s}
+.times svg{width:1.8em;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.times button[aria-pressed=true],.times button:hover{color:var(--light);opacity:1}
+@media(max-aspect-ratio:1/1){
+ .light-stage{height:min(88svh,124vw);min-height:540px}
+ .panorama{height:66%;transform-origin:center top}
+ .light-stage:before{background:linear-gradient(transparent 34%,#091d1b4d 46%,#0a1d1c 66%)}
+ .light-base{grid-template-columns:1fr;gap:16px;bottom:4%}
+ .light-title{text-align:center}
+ .light-title .label{justify-content:center;font-size:10px}
+ .light-title .label:before{display:none}
+ .light-title h2{font-size:clamp(58px,14vw,91px);margin:.12em 0 0}
+ .light-dial{width:min(100%,500px);margin:auto}
+ .light-base small{text-align:center;padding-top:1.1em;letter-spacing:.025em}
+ .times{margin-top:5px}
+ .orb{width:12px}
+}
+@media(max-width:540px){
+ .light-stage{height:calc(100svh - var(--bar));min-height:540px}
+ .light-base{inset:var(--horizon) var(--edge) 0;align-content:space-evenly;gap:0}
+ .light-stage{--horizon:min(58%,93vw);background:#0a1d1c}
+ .panorama{height:var(--horizon)}
+ .panorama img{object-position:center 48%}
+ .light-stage:before{background:linear-gradient(transparent 60%,#0a1d1c 97%);height:calc(var(--horizon) + 6%)}
+}
+@media(max-height:599px) and (orientation:landscape){
+ .light-stage{min-height:365px}
+ .light-title h2{font-size:8vw}
+}
