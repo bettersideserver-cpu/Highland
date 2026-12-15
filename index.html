@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Highland Lifespaces</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="story.css">
-  <link rel="stylesheet" href="legacy.css">
-  <script src="story.js" defer></script>
+  <link rel="stylesheet" href="story.css?v=black">
+  <link rel="stylesheet" href="legacy.css?v=chapters3">
+  <script src="story.js?v=contact" defer></script>
   <style>
     body { margin: 0; background: #fff; display: flex; flex-direction: column; min-height: 100dvh; }
     html { --header-height: clamp(72px, 6.6vw, 96px); scroll-padding-top: var(--header-height); }
@@ -97,29 +97,35 @@
       .brand, .anniversary, .anniversary span { animation: none; }
     }
   </style>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Poppins:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Poppins:wght@300;400;500&amp;display=swap">
+  <link rel="stylesheet" href="footer.css?v=black">
   <script src="footer.js" defer></script>
-  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="brand.css?v=black">
+<link rel="stylesheet" href="contact.css?v=3">
+  <script src="contact.js?v=black" defer></script>
 </head>
 <body>
   <header class="navbar">
     <div class="brand">
       <div class="anniversary"><span>30+ <small>Years</small></span></div>
-      <img src="highland.svg" alt="Highland">
+      <img src="highland.svg?v=black" alt="Highland">
     </div>
     <div class="company-nav">
       <button class="menu-toggle" aria-haspopup="dialog" aria-controls="directory"><span aria-hidden="true"></span>Menu</button>
       <a href="tel:+919072090720">+91 90720 90720</a>
-      <button class="enquire" aria-haspopup="dialog" aria-controls="homes">Enquire <span aria-hidden="true">↗</span></button>
+      <button class="enquire" aria-haspopup="dialog" data-contact aria-controls="enquiry">Enquire <span aria-hidden="true">↗</span></button>
     </div>
   </header>
   <dialog id="directory" aria-label="Highland menu">
     <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
+    <a class="menu-project" href="mayfields.html" aria-label="Explore Highland Mayfields in Sector 118, Mohali">
+      <img src="Renders/Website Images/All 1920 X 1080/7.jpg" alt="">
+      <span><small>Ongoing project · Mohali</small>Mayfields <i aria-hidden="true">↗</i></span>
+    </a>
     <nav aria-label="Highland Lifespaces">
       <a href="#legacy">Our legacy</a>
-      <a href="https://www.highlandlifespaces.com/who-we-are">About <img class="highland-mark" src="highland.svg" width="176" height="27" alt="Highland"></a>
-      <a href="mayfields.html">Mayfields</a>
+      <a href="https://www.highlandlifespaces.com/who-we-are">About <img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"></a>
+      <a href="mayfields.html">Mayfields <small>Ongoing project</small></a>
       <a href="#inspiration">Inspiration</a>
       <a href="#elevation">Aerial view</a>
       <a href="#contact">Contact</a>
@@ -128,27 +134,23 @@
   <main class="story">
     <section class="legacy" id="legacy" aria-labelledby="legacy-title">
       <div class="legacy-stage">
-        <img class="legacy-art active" src="legacy-1990.png" alt="" fetchpriority="high">
-        <img class="legacy-art" src="legacy-2000.png" alt="" decoding="async">
-        <img class="legacy-art" src="legacy-2010.png" alt="" decoding="async">
-        <img class="legacy-art" src="legacy-garden.png" alt="" decoding="async">
-        <img class="legacy-art" src="courtyard.jpg" alt="" decoding="async">
-        <div class="legacy-copy">
-          <p>30+ years of <img class="highland-mark" src="highland.svg" width="176" height="27" alt="Highland"></p>
-          <h1 id="legacy-title"><em>Rooted in legacy.</em><span>Rising into</span><span>the future.</span></h1>
+        <div class="legacy-scenes" aria-hidden="true">
+          <img class="legacy-art villas active" src="3a2bfcbf7c72f4be967fb71bcd59b1feae2f2a5a_040b2d410b.jpg" alt="" fetchpriority="high">
+          <img class="legacy-art office" src="Rectangle_123_1_1dea4f50d7.png" alt="" decoding="async">
+          <img class="legacy-art towers" src="Renders/Website Images/All 1920 X 1080/7.jpg" alt="" decoding="async">
         </div>
-        <div class="legacy-controls" role="group" aria-label="Highland timeline">
-          <div class="decades">
-            <button aria-pressed="true">1990s</button>
-            <button aria-pressed="false">2000s</button>
-            <button aria-pressed="false">2010s</button>
-            <button aria-pressed="false">2020s</button>
-            <button aria-pressed="false">Today</button>
+        <div class="legacy-copy">
+          <p class="legacy-label">Our legacy</p>
+          <h1 id="legacy-title"><span>30<sup>+</sup></span> <em>Years</em></h1>
+          <p class="legacy-caption" aria-live="polite">Building homes for generations.</p>
+        </div>
+        <div class="legacy-controls">
+          <div class="chapters" role="group" aria-label="Explore our legacy">
+            <button aria-pressed="true"><span>01</span>Homes</button>
+            <button aria-pressed="false"><span>02</span>Workplaces</button>
+            <button aria-pressed="false"><span>03</span>Mayfields</button>
           </div>
-          <div class="legacy-arrows">
-            <button aria-label="Previous era"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
-            <button aria-label="Next era"><svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
-          </div>
+          <button class="legacy-next">Scroll to explore <span aria-hidden="true">↓</span></button>
         </div>
       </div>
     </section>
@@ -156,7 +158,7 @@
       <section class="residences" id="mayfields" aria-labelledby="project-title">
         <div class="project-copy">
           <span class="number"><span class="status">Ongoing project</span></span>
-          <h2 id="project-title"><img class="highland-mark" src="highland.svg" width="176" height="27" alt="Highland"> <span>Mayfields</span></h2>
+          <h2 id="project-title"><img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"> <span>Mayfields</span></h2>
           <p class="eyebrow">Airport Road · Sector 118, Mohali</p>
           <p class="overview">Discover 3 and 4 BHK apartments, Earth Villas and Sky Villas arranged around landscaped courtyards and three clubhouses.</p>
           <a class="explore" href="mayfields.html">Explore residences <span aria-hidden="true">↗</span></a>
@@ -335,28 +337,12 @@
       <button aria-label="Close full elevation" autofocus>×</button>
     </form>
   </dialog>
-  <dialog id="homes" aria-labelledby="homes-title">
-    <form method="dialog"><button aria-label="Close residence details" autofocus>×</button></form>
-    <p class="place">Sector 118 · Mohali</p>
-    <h2 id="homes-title"><img class="highland-mark" src="highland.svg" width="176" height="27" alt="Highland"> Mayfields</h2>
-    <p>Across 15 acres on Airport Road, residents will have access to three clubhouses and over 85 amenities.</p>
-    <dl>
-      <dt>Apartments</dt>
-      <dd>3, 3+1, 4 and 4+1 BHK layouts</dd>
-      <dt>Earth Villas</dt>
-      <dd>Ground-level homes</dd>
-      <dt>Sky Villas</dt>
-      <dd>Upper-level homes with panoramic views</dd>
-    </dl>
-    <a href="mailto:marketing@highlandlifespaces.com?subject=Highland%20Mayfields%20residence%20enquiry">Enquire about Mayfields ↗</a>
-    <a href="tel:+919072090720">+91 90720 90720</a>
-  </dialog>
   <footer class="footer" id="contact">
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-contact">
           <form id="newsletter">
-            <label for="subscriber"><img class="highland-mark" src="highland.svg" width="176" height="27" alt="Highland"> newsletter</label>
+            <label for="subscriber"><img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"> newsletter</label>
             <div class="email-line">
               <input type="email" id="subscriber" placeholder="Enter your email address" autocomplete="email" required>
               <button aria-label="Request subscription by email" title="Open your email app">
@@ -387,12 +373,12 @@
           <a href="https://x.com/HighlandLSpaces">X</a>
         </nav>
       </div>
-      <div class="wordmark"><img src="highland.svg" alt="Highland"></div>
+      <div class="wordmark"><img src="highland.svg?v=black" alt="Highland"></div>
       <div class="legal">
         <a href="https://www.highlandlifespaces.com/privacy-policy">Privacy Policy</a>
         <a href="https://www.highlandlifespaces.com/insight-center">Insight Center</a>
-        <a href="https://www.highlandlifespaces.com/"><img class="highland-mark" src="highland.svg" width="176" height="27" alt="Highland"> Lifespaces</a>
-        <span>© 2026 <img class="highland-mark" src="highland.svg" width="176" height="27" alt="Highland"> Lifespaces</span>
+        <a href="https://www.highlandlifespaces.com/"><img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"> Lifespaces</a>
+        <span>© 2026 <img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"> Lifespaces</span>
       </div>
     </div>
   </footer>

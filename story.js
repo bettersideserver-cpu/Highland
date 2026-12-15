@@ -1,13 +1,8 @@
 (() => {
-  const homes = document.querySelector('#homes');
   const directory = document.querySelector('#directory');
   document.querySelector('.menu-toggle').addEventListener('click', () => directory.showModal());
   directory.querySelector('nav').addEventListener('click', event => {
     if (event.target.closest('a')) directory.close();
-  });
-  document.querySelector('.enquire').addEventListener('click', () => homes.showModal());
-  homes.addEventListener('click', event => {
-    if (event.target === homes && event.clientX < homes.getBoundingClientRect().left) homes.close();
   });
   const panorama = document.querySelector('#panorama');
   const viewer = panorama.querySelector('.photo-scroll');
@@ -178,39 +173,61 @@
   const legacy = document.querySelector('.legacy');
   const navbar = document.querySelector('.navbar');
   const stage = legacy.querySelector('.legacy-stage');
-  const eras = [...legacy.querySelectorAll('.decades button')];
-  const title = legacy.querySelector('h1');
+  const chapters = [...stage.querySelectorAll('.chapters button')];
   const views = [...stage.querySelectorAll('.legacy-art')];
-  const eraCopy = [
-    [...title.children].map(el => el.textContent),
-    ['A sense of place.', 'From houses', 'to homes.'],
-    ['Growing together.', 'Room for', 'community.'],
-    ['Closer to nature.', 'Gardens above', 'the city.'],
-    ['Our next chapter.', legacy.querySelector('.highland-mark').cloneNode(), 'Mayfields.']
+  const caption = stage.querySelector('.legacy-caption');
+  const nextChapter = stage.querySelector('.legacy-next');
+  const captions = [
+    'Building homes for generations.',
+    'Creating space for businesses to grow.',
+    'Our next chapter begins at Mayfields.'
   ];
+  gallery.style.setProperty('--tower', 'url("' + views[2].src + '")');
   let current = 0;
-  function selectEra(index) {
+  function selectChapter(index) {
     if (current === index) return;
-    eras[current].setAttribute('aria-pressed', 'false');
+    views[current].classList.remove('active');
+    chapters[current].setAttribute('aria-pressed','false');
     current = index;
-    eras[index].setAttribute('aria-pressed', 'true');
-    [...title.children].forEach((el,i) => el.replaceChildren(eraCopy[index][i]));
-    views.forEach((view,i) => view.classList.toggle('active', i === index));
-    if (!reduce.matches) title.animate([{ opacity:0, transform:'translateY(12px)' },{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
+    views[index].classList.add('active');
+    chapters[index].setAttribute('aria-pressed','true');
+    stage.dataset.chapter = index;
+    caption.textContent = captions[index];
+    nextChapter.firstChild.textContent = index === 2 ? 'Explore Mayfields ' : 'Scroll to explore ';
+    if (!reduce.matches) caption.animate([
+      {opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}
+    ],{duration:710,easing:'ease-out'});
   }
-  function goToEra(index) {
-    if (index >= eras.length - 1) {
-      project.scrollIntoView({behavior:reduce.matches ? 'instant' : 'smooth'});
+  // The gallery changes size during the handoff. Target the stationary wrapper.
+  let handoffFrame = 0;
+  function stopHandoff() {
+    cancelAnimationFrame(handoffFrame);
+    handoffFrame = 0;
+  }
+  for (const event of ['wheel','touchstart','pointerdown','keydown','resize']) {
+    window.addEventListener(event, stopHandoff, {passive:true});
+  }
+  function visitChapter(index) {
+    stopHandoff();
+    if (index === chapters.length) {
+      const from = scrollY;
+      const distance = project.parentElement.getBoundingClientRect().top - navbar.offsetHeight;
+      const start = performance.now();
+      function advance(now) {
+        const fraction = reduce.matches ? 1 : clamp((now - start) / 1200);
+        window.scrollTo({top:from + distance * smooth(fraction),behavior:'instant'});
+        handoffFrame = fraction < 1 ? requestAnimationFrame(advance) : 0;
+      }
+      handoffFrame = requestAnimationFrame(advance);
       return;
     }
-    index = Math.max(0,index);
     const travel = legacy.offsetHeight - stage.offsetHeight;
-    if (travel > 0) window.scrollTo({top:legacy.getBoundingClientRect().top + scrollY + travel * index / 3.72,behavior:'instant'});
-    selectEra(index);
+    if (reduce.matches || travel <= 0) return selectChapter(index);
+    const start = legacy.getBoundingClientRect().top + scrollY;
+    window.scrollTo({top:start + travel * [0,.47,.87][index],behavior:'smooth'});
   }
-  eras.forEach((button,index) => button.addEventListener('click', () => goToEra(index)));
-  legacy.querySelectorAll('.legacy-arrows button').forEach((button,index) =>
-    button.addEventListener('click', () => goToEra(current + (index ? 1 : -1))));
+  chapters.forEach((button,i) => button.onclick = () => visitChapter(i));
+  nextChapter.onclick = () => visitChapter(current + 1);
   // Follow native scrolling with a short, frame-rate independent ease.
   // Only the gallery is eased. Page position, anchors and the bird stay native.
   let frame = 0;
@@ -222,13 +239,13 @@
   function updateLegacy(projectTop, now) {
     const height = stage.offsetHeight;
     const travel = legacy.offsetHeight - height;
-    if (reduce.matches || travel <= 0 || active !== 0) {
+    if (reduce.matches || travel <= 0) {
       project.classList.remove('joining');
       progress = undefined;
-      if (!reduce.matches && travel > 0) selectEra(Math.round(clamp((legacy.offsetHeight - projectTop) / travel) * 3.72));
       return;
     }
-    const position = clamp((legacy.offsetHeight - projectTop) / travel);
+    const position = clamp(-legacy.getBoundingClientRect().top / travel);
+    selectChapter(Math.min(2, Math.floor(position * 3)));
     const header = navbar.offsetHeight;
     const target = projectTop <= header + 1 ? 1 : clamp((height - projectTop) / (height - header));
     const dt = Math.min(34, Math.max(1, now - previousTime));
@@ -241,8 +258,8 @@
     else scheduleProject();
 
     const joining = progress > 0 && progress < 1;
-    selectEra(joining ? eras.length - 1 : Math.round(position * 3.72));
     project.classList.toggle('joining', joining);
+    stage.style.setProperty('--chapter-input',progress < .22 ? 'auto' : 'none');
     if (!joining) return;
 
     // Use the gallery's own image throughout. Compensate for actual page
@@ -253,14 +270,15 @@
     const left = gallery.offsetLeft;
     const endHeight = gallery.offsetHeight;
     const style = project.style;
-    style.setProperty('--fly-top', -projectTop - top * remaining + Math.min(header * t,projectTop) + 'px');
+    style.setProperty('--fly-top', -projectTop - top * remaining + Math.min(header,projectTop) + 'px');
     style.setProperty('--fly-left', -left * remaining + 'px');
-    style.setProperty('--fly-height', height * remaining + endHeight * t + 'px');
+    style.setProperty('--fly-height', (height - header) * remaining + endHeight * t + 'px');
     style.setProperty('--shade', remaining);
+    style.setProperty('--tower-alpha', 1 - smooth(clamp((t - .32) / .65)));
     style.setProperty('--gallery-input', t > .95 ? 'auto' : 'none');
     style.setProperty('--copy-in', smooth(clamp((t - .32) / .60)));
     style.setProperty('--details', smooth(clamp((t - .64) / .36)));
-    legacy.style.setProperty('--legend', 1 - smooth(clamp(progress / .22)));
+    legacy.style.setProperty('--legend', 1 - smooth(clamp(progress / .35)));
     legacy.style.setProperty('--pin', (height - projectTop) + 'px');
   }
   let lastExit;

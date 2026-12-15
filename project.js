@@ -144,12 +144,7 @@ all('.arrows button').forEach((btn,i)=>btn.onclick=()=>{
   const left=i?(pos>=max-2?0:pos+step):(pos<=2?max:pos-step)
   reel.scrollTo({left,behavior:motion.matches?'instant':'smooth'})
 })
-all('[data-contact]').forEach(btn=>btn.onclick=()=>{
-  menu(false)
-  const subject=btn.closest('details')?.querySelector('summary').textContent||'Site visit'
-  $('#email').href='mailto:marketing@highlandlifespaces.com?subject='+encodeURIComponent('Highland Mayfields — '+subject)
-  $('#contact').showModal()
-})
+all('[data-contact]').forEach(btn=>btn.addEventListener('click',()=>menu(false)))
 all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 all('dialog').forEach(d=>d.onclick=e=>{
   const rect=d.getBoundingClientRect()

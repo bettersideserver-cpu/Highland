@@ -4,9 +4,16 @@ img.highland-mark {
   width:auto;
   height:.72em;
   vertical-align:baseline;
-  filter:brightness(0) saturate(100%) invert(18%) sepia(20%) saturate(1030%) hue-rotate(116deg);
 }
-:is(.hero,.legacy,.visit,footer:not(.footer)) .highland-mark {filter:none}
+/* Keep black artwork legible over photography. */
+header:not(.solid):not(.open) > a.brand img,
+.hero-copy h1 .highland-mark,
+.enquiry-banner img {
+  background:rgba(255,255,255,.91);
+  box-shadow:0 0 0 .065em rgba(255,255,255,.91);
+}
+header:not(.solid):not(.open) > a.brand img,
+.enquiry-banner img {box-shadow:0 0 0 8px rgba(255,255,255,.91)}
 .hero-copy h1 .highland-mark {
   display:block;
   width:1.86em;

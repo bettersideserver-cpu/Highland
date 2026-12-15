@@ -1,8 +1,8 @@
 /* Each pinned chapter uses the document's own scroll position. */
-.opening{position:relative;background:#122923;color:#f8f4eb;--g:2.3vw}
+.opening{position:relative;background:#2a211b;color:#f8f4eb;--g:2.3vw}
 .opening-frame{isolation:isolate}
 header.solid{background:#fffffff2;backdrop-filter:blur(15px)}
-header.glass:not(.open){background:#13221d66;color:white;backdrop-filter:blur(14px);border-color:#ffffff38}
+header.glass:not(.open){background:#2a211b66;color:white;backdrop-filter:blur(14px);border-color:#ffffff38}
 header.glass:not(.open) .brand img{filter:none}
 header.glass:not(.open) .enquire:hover{background:white;color:var(--ink)}
 .architecture{
@@ -32,7 +32,7 @@ header.glass:not(.open) .enquire:hover{background:white;color:var(--ink)}
 .plans{background:white}
 .club-scene{position:relative;height:80svh;min-height:440px;display:grid;place-items:center;text-align:center;isolation:isolate;overflow:hidden}
 .club-scene img,.club-scene:before{position:absolute;inset:0;z-index:-2}
-.club-scene:before{content:"";background:linear-gradient(#07141035,#07141096);z-index:-1}
+.club-scene:before{content:"";background:linear-gradient(#1f171435,#1f171496);z-index:-1}
 .club-text{padding:0 var(--edge);text-shadow:0 1px 15px #0005}
 .club-text .label{justify-content:center}
 .club-text .label:before{display:none}
@@ -66,7 +66,7 @@ header.glass:not(.open) .enquire:hover{background:white;color:var(--ink)}
  .story-note{position:absolute;top:calc(100% - var(--photo-bottom) + 3.2svh);left:var(--g);right:var(--g);margin:0;opacity:var(--note,0);translate:0 var(--lift,30px)}
  .story-note>p{font-size:min(4.1vw,6.3svh)}
  .story-note>div{width:39%;font-size:clamp(12px,min(1.08vw,1.95svh),19px)}
- .club-track{height:180svh;background:linear-gradient(white 12%,#102e28 62%)}
+ .club-track{height:180svh;background:linear-gradient(white 12%,#453A30 62%)}
  .club-scene{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));clip-path:inset(var(--vertical,12%) var(--horizontal,29%))}
  .club-scene img{transform:scale(var(--club-scale,1.2))}
  .club-text{opacity:var(--club-alpha,0);translate:0 var(--club-shift,35px)}
@@ -88,11 +88,11 @@ header.glass:not(.open) .enquire:hover{background:white;color:var(--ink)}
  .room-title em,.room-title .label{color:#fff}
  .villa-counts{margin:2vh 0 0}
  .villa-counts i{scale:var(--rule-scale,0) 1}
- .house-grid{background:#0a1d1c;height:100%;display:flex;justify-content:flex-end}
+ .house-grid{background:#2a211b;height:100%;display:flex;justify-content:flex-end}
  .house-grid:before{content:"";position:absolute;inset:0;background:white;opacity:var(--backing,1)}
  .photo{opacity:var(--arrival,1);position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;z-index:1;clip-path:inset(0 var(--fold,0%) 0 0)}
  .photo img{top:-10%;height:120%;object-position:50% 55%;transform:translate3d(var(--photo-shift,0%),var(--exit-y,0%),0)}
- .photo:after{content:"";position:absolute;inset:0;background:#071815;opacity:var(--tint,.48);pointer-events:none}
+ .photo:after{content:"";position:absolute;inset:0;background:#2a211b;opacity:var(--tint,.48);pointer-events:none}
  .enlarge{right:53%;z-index:1;opacity:var(--choice-alpha,0)}
  .choices{width:50%;padding:0 4.7vw;opacity:var(--choice-alpha,0);transform:translateY(var(--choice-y,40px));font-size:clamp(13px,min(1vw,1.95svh),19px)}
  summary{font-size:min(3.3vw,5.6svh)}

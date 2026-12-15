@@ -12,7 +12,6 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .32em; }
 :focus-visible { outline: 2px solid #49746a; outline-offset: 4px; }
-.brand img,.wordmark img { filter: brightness(0) saturate(100%) invert(13%) sepia(8%) saturate(1489%) hue-rotate(115deg); }
 .company-nav { display:flex; justify-content:flex-end; align-items:center; height:100%; margin:0 var(--edge); gap:2.3vw; }
 .company-nav button, #directory button,.company-nav a,.preview-next span {
   font: 500 clamp(11px,.82vw,16px)/1.2 Arial,sans-serif;
@@ -29,15 +28,15 @@ a:hover { text-decoration: underline; text-underline-offset: .32em; }
 .enquire span { display:grid; place-items:center; border-radius:50%; background:var(--ink); color:white; font-size:17px; width:36px; height:36px; }
 #directory { border:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; color:var(--ink); background:white; }
 #directory[open] { display:grid; grid-template-columns:43% 57%; }
-#directory::before { content:""; background:url(garden.png) left center/cover; }
+
 #directory form { position:absolute; right:var(--edge); top:3%; }
 #directory button span { font:28px var(--serif); vertical-align:middle; margin-left:12px; }
-#directory nav { padding:90px 6vw; margin:auto 0; counter-reset:chapter; }
-#directory a { display:flex; gap:1.4vw; align-items:center; font:clamp(34px,4.4vw,100px)/1 var(--serif); letter-spacing:-.045em; border-bottom:1px solid var(--rule); padding:.32em 0; }
-#directory a::before { counter-increment:chapter; content:counter(chapter,decimal-leading-zero); font:12px Arial,sans-serif; letter-spacing:.12em; color:var(--muted); }
-#directory a:hover { text-decoration:none; font-style:italic; }
+#directory nav { padding:clamp(70px,10svh,100px) 6vw 40px; margin:auto 0; counter-reset:chapter; }
+#directory nav a { display:flex; gap:1.4vw; align-items:center; font:clamp(32px,min(4.4vw,7.6svh),100px)/1 var(--serif); letter-spacing:-.045em; border-bottom:1px solid var(--rule); padding:.32em 0; }
+#directory nav a::before { counter-increment:chapter; content:counter(chapter,decimal-leading-zero); font:12px Arial,sans-serif; letter-spacing:.12em; color:var(--muted); }
+#directory nav a:hover { text-decoration:none; }
 @media(prefers-reduced-motion:no-preference) {
-  #directory[open] { animation: curtain .55s cubic-bezier(.22,.75,.2,1); }
+  #directory[open] { animation: curtain 1.25s cubic-bezier(.65,0,.23,1); }
   @keyframes curtain { from {clip-path:inset(0 0 100%);} to {clip-path:inset(0);} }
 }
 .story { overflow: clip; isolation: isolate; }
@@ -353,10 +352,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .company-nav .enquire {font-size:10px;gap:5px;}
   .enquire span {width:25px;height:25px;font-size:14px;}
   #directory[open] {display:block; background:white;}
-  #directory::before {display:block; width:100%; height:28vh; background-position:20% 56%;}
+
   #directory form {padding-inline:12px; background:white;}
   #directory nav {padding:6vh 8vw;}
-  #directory a {gap:20px; font-size:clamp(30px,9vw,44px);}
+  #directory nav a {gap:20px; font-size:clamp(30px,9vw,44px);}
   .gallery figcaption .track {display:none;}
   .preview-next span {font-size:8px; letter-spacing:.07em;}
 }
