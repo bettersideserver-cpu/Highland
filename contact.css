@@ -56,7 +56,7 @@ body:has(dialog[open]) .wa-chat{visibility:hidden}
 .enquiry-banner{
  display:flex;flex-direction:column;justify-content:space-between;padding:38px 9%;
  color:white;background:linear-gradient(#10232877,transparent 38%,transparent 57%,#071e1bec),
- url("Renders/Website Images/All 1920 X 1080/7.jpg") 70% center/cover
+ url("assets/mayfields/evening.jpg") 70% center/cover
 }
 .enquiry-banner img{width:clamp(112px,11vw,155px);display:block}
 .enquiry-banner strong{display:block;font:italic 500 clamp(48px,5vw,70px)/1 var(--serif);letter-spacing:-.055em}

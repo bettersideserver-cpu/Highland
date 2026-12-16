@@ -10,7 +10,7 @@ document.querySelector('#newsletter').addEventListener('submit', event => {
 const office = 'Rectangle_123_1_1dea4f50d7.png';
 const villas = '3a2bfcbf7c72f4be967fb71bcd59b1feae2f2a5a_040b2d410b.jpg';
 const previews = {
-  Residential: ['Mayfields', 'Sector 118, Mohali', 'Renders/Website Images/All 1920 X 1080/7.jpg'],
+  Residential: ['Mayfields', 'Sector 118, Mohali', 'assets/mayfields/evening.jpg'],
   Commercial: ['The Exchange', 'Sample project', office],
   Industrial: ['Works Park', 'Sample project', office],
   Hospitality: ['The Courtyard', 'Sample project', villas],

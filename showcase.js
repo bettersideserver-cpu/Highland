@@ -84,7 +84,7 @@
 
   // Static catalogue from the five public Highland project listings.
   const catalogue = [
-    ['Mayfields','Residential','Mohali','3 BHK|3+1 BHK|4 BHK|4+1 BHK|Villa','Ongoing','mayfields.html','Renders/Website Images/All 1920 X 1080/13.jpg'],
+    ['Mayfields','Residential','Mohali','3 BHK|3+1 BHK|4 BHK|4+1 BHK|Villa','Ongoing','mayfields.html','assets/mayfields/courtyard.jpg'],
     ['Luxuria','Residential','Zirakpur','Villa','Ongoing','highland-luxuria','3a2bfcbf7c72f4be967fb71bcd59b1feae2f2a5a_040b2d410b.jpg'],
     ['Kingsfield','Residential|Commercial|Mixed-Use','Morinda','','Upcoming','highland-kingsfield','Rectangle_4436_d58f3e98ae.png'],
     ['Parkrise','Residential','Zirakpur','Apartment','Delivered','highland-parkrise','Rectangle_123_dfb0d14861.png'],
