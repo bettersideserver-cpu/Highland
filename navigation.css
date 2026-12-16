@@ -1,0 +1,106 @@
+    html { --header-height: clamp(72px, 6.6vw, 96px); scroll-padding-top: var(--header-height); }
+    .navbar {
+      z-index: 10;
+      --height: var(--header-height);
+      --ease: cubic-bezier(.72, 0, .18, 1);
+      position: fixed;
+      inset: 0 0 auto;
+      height: var(--height);
+      background: white;
+      isolation: isolate;
+    }
+
+    .brand {
+      position: absolute;
+      top: 50%;
+      left: var(--edge);
+      transform: translate(0, -50%);
+      width: min(48vw, calc(var(--height) * 2.5));
+      display: grid;
+      grid-template-columns: 28% 72%;
+      align-items: center;
+      container-type: inline-size;
+      color: #192522;
+
+    }
+    .brand img { aspect-ratio: 176 / 27; }
+    .anniversary {
+      overflow: hidden;
+      border-right: 1px solid #19252270;
+      margin-right: 19%;
+      padding-right: 16%;
+
+    }
+    .anniversary span {
+      display: block;
+      text-align: center;
+      font: 9.8cqw/.88 "Times New Roman", serif;
+      letter-spacing: -.045em;
+
+    }
+    .anniversary small {
+      display: block;
+      margin-top: 1.05cqw;
+      font: 2.95cqw/1 Arial, sans-serif;
+      letter-spacing: .26em;
+      padding-left: .26em;
+      text-transform: uppercase;
+    }
+    .brand img {
+      display: block;
+      width: 100%;
+    }
+
+.company-nav { display:flex; justify-content:flex-end; align-items:center; height:100%; margin:0 var(--edge); gap:2.3vw; }
+.company-nav button, #directory button,.company-nav a {
+  font: 500 clamp(11px,.82vw,16px)/1.2 Arial,sans-serif;
+  text-transform:uppercase; letter-spacing:.14em;
+}
+.company-nav button { min-height:44px; }
+.company-nav a { letter-spacing:.07em; }
+.menu-toggle { margin:auto; display:flex; gap:14px; align-items:center; }
+.menu-toggle span { box-sizing:content-box; display:block; height:6px; width:36px; border-block:1px solid; }
+.company-nav .menu-toggle { position:absolute; left:50%; transform:translateX(-50%); }
+.navbar::before { z-index:2; }
+.navbar .brand { z-index:3; }
+.company-nav .enquire { display:flex; align-items:center; gap:14px; }
+.company-nav .enquire span { display:grid; place-items:center; border-radius:50%; background:var(--ink); color:white; font-size:17px; width:36px; height:36px; }
+#directory { border:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; color:var(--ink); background:white; }
+#directory[open] { display:grid; grid-template-columns:43% 57%; }
+
+#directory form { position:absolute; right:var(--edge); top:3%; }
+#directory button span { font:28px var(--serif); vertical-align:middle; margin-left:12px; }
+#directory nav { padding:clamp(70px,10svh,100px) 6vw 40px; margin:auto 0; counter-reset:chapter; }
+#directory nav a { display:flex; gap:1.4vw; align-items:center; font:clamp(32px,min(4.4vw,7.6svh),100px)/1 var(--serif); letter-spacing:-.045em; border-bottom:1px solid var(--rule); padding:.32em 0; }
+#directory nav a::before { counter-increment:chapter; content:counter(chapter,decimal-leading-zero); font:12px Arial,sans-serif; letter-spacing:.12em; color:var(--muted); }
+#directory nav a:hover { text-decoration:none; }
+@media(prefers-reduced-motion:no-preference) {
+  #directory[open] { animation: curtain 1.25s cubic-bezier(.65,0,.23,1); }
+  @keyframes curtain { from {clip-path:inset(0 0 100%);} to {clip-path:inset(0);} }
+}
+
+.navbar,#directory {--edge:clamp(21px,5vw,120px);--ink:#162824;--rule:#d8dedb;--muted:#53605d;color:var(--ink)}
+.navbar {display:block;padding:0;border:0}
+.navbar .brand {box-sizing:content-box}
+.navbar .brand:hover {text-decoration:none}
+.company-nav button,.company-nav a {font-family:Poppins,"Segoe UI",sans-serif}
+.company-nav .enquire {padding:0;border:0;margin:0;background:transparent;color:var(--ink)}
+.company-nav .enquire span {font-family:Arial,sans-serif}
+#directory .section-links {display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;font:400 14px Poppins,sans-serif}
+#directory nav .section-links a {font:inherit;letter-spacing:0;min-height:28px;padding:0;border:none}
+#directory nav .section-links a:before {content:none}
+html:has(#directory[open]) {overflow:hidden}
+@media(max-width:880px){.company-nav a {display:none}}
+@media(max-width:590px){
+  .company-nav .menu-toggle {position:static; transform:none; margin:0; font-size:0; order:1; width:38px;justify-content:center;gap:0;}
+  .menu-toggle span {width:25px;}
+  .company-nav .enquire {font-size:10px;gap:5px;}
+  .company-nav .enquire span {width:25px;height:25px;font-size:14px;}
+  #directory[open] {display:block; background:white;}
+
+  #directory form {padding-inline:12px; background:white;}
+  #directory nav {padding:6vh 8vw;}
+  #directory nav a {gap:20px; font-size:clamp(30px,9vw,44px);}
+
+}
+@media(max-width:370px){.company-nav .enquire span{display:none}}

@@ -5,22 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Highland Lifespaces</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="story.css?v=black">
-  <link rel="stylesheet" href="legacy.css?v=chapters3">
-  <script src="story.js?v=contact" defer></script>
+  <link rel="stylesheet" href="story.css?v=nav">
+
+  <script src="story.js?v=nav" defer></script>
   <style>
     body { margin: 0; background: #fff; display: flex; flex-direction: column; min-height: 100dvh; }
-    html { --header-height: clamp(72px, 6.6vw, 96px); scroll-padding-top: var(--header-height); }
-    .navbar {
-      z-index: 10;
-      --height: var(--header-height);
-      --ease: cubic-bezier(.72, 0, .18, 1);
-      position: fixed;
-      inset: 0 0 auto;
-      height: var(--height);
-      background: white;
-      isolation: isolate;
-    }
     .navbar::before {
       content: "";
       position: fixed;
@@ -29,46 +18,9 @@
       background: white;
       animation: uncover .68s 2.26s var(--ease) both;
     }
-    .brand {
-      position: absolute;
-      top: 50%;
-      left: var(--edge);
-      transform: translate(0, -50%);
-      width: min(48vw, calc(var(--height) * 2.5));
-      display: grid;
-      grid-template-columns: 28% 72%;
-      align-items: center;
-      container-type: inline-size;
-      color: #192522;
-      animation: appear .45s ease-out both, dock 2.8s linear backwards;
-    }
-    .brand img, .wordmark { aspect-ratio: 176 / 27; }
-    .anniversary {
-      overflow: hidden;
-      border-right: 1px solid #19252270;
-      margin-right: 19%;
-      padding-right: 16%;
-      animation: appear .28s 1.21s backwards;
-    }
-    .anniversary span {
-      display: block;
-      text-align: center;
-      font: 9.8cqw/.88 "Times New Roman", serif;
-      letter-spacing: -.045em;
-      animation: emerge .62s 1.21s cubic-bezier(.22,.75,.2,1) backwards;
-    }
-    .anniversary small {
-      display: block;
-      margin-top: 1.05cqw;
-      font: 2.95cqw/1 Arial, sans-serif;
-      letter-spacing: .26em;
-      padding-left: .26em;
-      text-transform: uppercase;
-    }
-    .brand img, .wordmark img {
-      display: block;
-      width: 100%;
-    }
+    .brand {animation: appear .45s ease-out both, dock 2.8s linear backwards}
+    .anniversary {animation: appear .28s 1.21s backwards}
+    .anniversary span {animation: emerge .62s 1.21s cubic-bezier(.22,.75,.2,1) backwards}
     @keyframes appear {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -99,10 +51,15 @@
   </style>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Poppins:wght@300;400;500&amp;display=swap">
   <link rel="stylesheet" href="footer.css?v=black">
-  <script src="footer.js" defer></script>
+  <script src="footer.js?v=collection" defer></script>
   <link rel="stylesheet" href="brand.css?v=black">
-<link rel="stylesheet" href="contact.css?v=3">
+<link rel="stylesheet" href="navigation.css">
+  <script src="navigation.js" defer></script>
+  <link rel="stylesheet" href="contact.css?v=3">
   <script src="contact.js?v=black" defer></script>
+  <link rel="stylesheet" href="showcase.css?v=collection">
+  <script defer src="showcase.js?v=collection"></script>
+  <link rel="stylesheet" href="legacy.css?v=ivory">
 </head>
 <body>
   <header class="navbar">
@@ -126,74 +83,98 @@
       <a href="#legacy">Our legacy</a>
       <a href="https://www.highlandlifespaces.com/who-we-are">About <img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"></a>
       <a href="mayfields.html">Mayfields <small>Ongoing project</small></a>
-      <a href="#inspiration">Inspiration</a>
+      <a href="#projects">Our portfolio</a>
       <a href="#elevation">Aerial view</a>
       <a href="#contact">Contact</a>
     </nav>
   </dialog>
   <main class="story">
-    <section class="legacy" id="legacy" aria-labelledby="legacy-title">
-      <div class="legacy-stage">
-        <div class="legacy-scenes" aria-hidden="true">
-          <img class="legacy-art villas active" src="3a2bfcbf7c72f4be967fb71bcd59b1feae2f2a5a_040b2d410b.jpg" alt="" fetchpriority="high">
-          <img class="legacy-art office" src="Rectangle_123_1_1dea4f50d7.png" alt="" decoding="async">
-          <img class="legacy-art towers" src="Renders/Website Images/All 1920 X 1080/7.jpg" alt="" decoding="async">
+    <section class="showcase" aria-label="Featured project" aria-roledescription="carousel">
+      <div class="showcase-views">
+        <img src="Renders/Website Images/All 1920 X 1080/20.jpg" alt="The residences at Mayfields" aria-hidden="false" fetchpriority="high">
+        <img src="Renders/Website Images/All 1920 X 1080/18.jpg" alt="The clubhouse at Mayfields" aria-hidden="true" decoding="async">
+        <img src="Renders/Website Images/All 1920 X 1080/19.jpg" alt="The pool terrace at Mayfields" aria-hidden="true" decoding="async">
+        <img src="Renders/Website Images/All 1920 X 1080/2.jpg" alt="The arrival at Mayfields" aria-hidden="true" decoding="async">
+      </div>
+      <div class="showcase-copy">
+        <p>Sector 118 &nbsp; · &nbsp; Airport Road &nbsp; · &nbsp; Mohali</p>
+        <h1>Mayfields</h1>
+      </div>
+      <div class="showcase-action">
+        <p>3 &amp; 4 BHK residences · Earth Villas · Sky Villas</p>
+        <a href="mayfields.html">Discover Mayfields <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="view-strip" role="group" aria-label="Choose a Mayfields view"></div>
+      <div class="view-controls">
+        <span class="view-name" aria-live="off">The residences</span>
+        <button class="view-toggle" aria-label="Pause slideshow"></button>
+        <button aria-label="Previous Mayfields view">←</button>
+        <button aria-label="Next Mayfields view">→</button>
+      </div>
+    </section>
+    <section id="legacy" aria-labelledby="heritage-title">
+      <div class="archive">
+        <figure class="archive-left">
+          <div><img src="3a2bfcbf7c72f4be967fb71bcd59b1feae2f2a5a_040b2d410b.jpg" loading="lazy" alt="Luxuria villa balconies at dusk"></div>
+          <figcaption>Luxuria <span>Zirakpur</span></figcaption>
+        </figure>
+        <div class="archive-intro">
+          <p class="folio">Our legacy</p>
+          <h2 id="heritage-title">30<sup>+</sup> <em>Years</em></h2>
+          <p>From our first paper mill to homes and workplaces across Punjab, our story spans three decades.</p>
         </div>
-        <div class="legacy-copy">
-          <p class="legacy-label">Our legacy</p>
-          <h1 id="legacy-title"><span>30<sup>+</sup></span> <em>Years</em></h1>
-          <p class="legacy-caption" aria-live="polite">Building homes for generations.</p>
+        <figure class="archive-right">
+          <div><img src="Rectangle_123_1_1dea4f50d7.png" loading="lazy" alt="Glass façade of Tricity Trade Tower"></div>
+          <figcaption>Tricity Trade Tower <span>Zirakpur</span></figcaption>
+        </figure>
+      </div>
+      <div class="heritage-copy">
+        <div class="heritage-dates" role="group" aria-label="Explore milestones by year">
+          <button aria-pressed="true">1993</button>
+          <button aria-pressed="false">2005</button>
+          <button aria-pressed="false">2016</button>
+          <button aria-pressed="false">2019</button>
+          <button aria-pressed="false">2021</button>
+          <button aria-pressed="false">2024</button>
         </div>
-        <div class="legacy-controls">
-          <div class="chapters" role="group" aria-label="Explore our legacy">
-            <button aria-pressed="true"><span>01</span>Homes</button>
-            <button aria-pressed="false"><span>02</span>Workplaces</button>
-            <button aria-pressed="false"><span>03</span>Mayfields</button>
-          </div>
-          <button class="legacy-next">Scroll to explore <span aria-hidden="true">↓</span></button>
+        <div class="heritage-story" aria-live="polite" aria-atomic="true">
+          <h3>Our first <em>paper mill</em></h3>
+          <p>In 1993, the group opened its first paper mill. It would be another twelve years before we acquired our first land for housing.</p>
         </div>
       </div>
     </section>
-    <div class="project-hold">
-      <section class="residences" id="mayfields" aria-labelledby="project-title">
-        <div class="project-copy">
-          <span class="number"><span class="status">Ongoing project</span></span>
-          <h2 id="project-title"><img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"> <span>Mayfields</span></h2>
-          <p class="eyebrow">Airport Road · Sector 118, Mohali</p>
-          <p class="overview">Discover 3 and 4 BHK apartments, Earth Villas and Sky Villas arranged around landscaped courtyards and three clubhouses.</p>
-          <a class="explore" href="mayfields.html">Explore residences <span aria-hidden="true">↗</span></a>
-        </div>
-        <figure class="gallery" aria-label="Mayfields architectural views">
-          <div class="facade">
-            <img src="courtyard.jpg" alt="The landscaped courtyard">
-            <img src="entrance.png" alt="The arrival plaza" aria-hidden="true">
-            <img src="garden.png" alt="The garden terrace" aria-hidden="true">
+    <section id="projects" aria-labelledby="spaces-heading">
+      <div class="portfolio">
+        <div class="collection">
+          <p class="folio">Our portfolio</p>
+          <h2 id="spaces-heading">Find your <em>space</em></h2>
+          <div class="space-panels" role="group" aria-label="Filter projects by category">
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Residential">Residential<sup></sup><span aria-hidden="true">↗</span></button>
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Commercial">Commercial<sup></sup><span aria-hidden="true">↗</span></button>
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Industrial">Industrial<sup></sup><span aria-hidden="true">↗</span></button>
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Hospitality">Hospitality<sup></sup><span aria-hidden="true">↗</span></button>
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Mixed-Use">Mixed-Use<sup></sup><span aria-hidden="true">↗</span></button>
           </div>
-          <button class="preview-next" aria-label="Show next view">
-            <img src="entrance.png" alt="">
-            <span>Next view ↗</span>
-          </button>
-          <figcaption>
-            <span class="gallery-index">01 / 03</span>
-            <span class="track" aria-hidden="true"></span>
-            <span class="gallery-name" aria-live="polite">The landscaped courtyard</span>
-            <button aria-label="Previous project image">←</button>
-            <button aria-label="Next project image">→</button>
-          </figcaption>
-        </figure>
-        <dl class="facts">
-          <div><dt>Acres of land</dt><dd>15</dd></div>
-          <div><dt>Lifestyle amenities</dt><dd>85+</dd></div>
-          <div><dt>Sports facilities</dt><dd>15+</dd></div>
-          <div><dt>Clubhouses</dt><dd>03</dd></div>
-        </dl>
-      </section>
-    </div>
+        </div>
+        <button class="space-preview" aria-controls="matches">
+          <img loading="lazy" src="Renders/Website Images/All 1920 X 1080/13.jpg" alt="">
+          <img loading="lazy" src="spaces/Commercial.png" alt="">
+          <img loading="lazy" src="spaces/Industrial.png" alt="">
+          <img loading="lazy" src="spaces/Hospitality.png" alt="">
+          <img loading="lazy" src="spaces/Mixed-Use.png" alt="">
+          <span></span>
+        </button>
+      </div>
+      <div id="matches" hidden>
+        <div class="match-head"><h3 aria-live="polite"></h3><button class="clear">All projects</button><button class="dismiss" aria-label="Close results">×</button></div>
+        <div class="match-list"></div>
+      </div>
+    </section>
     <section class="inspiration" id="inspiration" aria-labelledby="design-title">
       <div class="scene">
         <header class="design-copy">
-          <span class="status">The Mayfields story</span>
-          <h2 id="design-title">Drawn <em>from nature</em></h2>
+          <span class="folio">Mayfields · Design inspiration</span>
+          <h2 id="design-title">Drawn from <em>nature</em></h2>
         </header>
         <div class="inspiration-note plumage">
           <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -318,13 +299,23 @@
         </div>
       </div>
       <div class="elevation-caption">
-        <span class="number"><span class="status">Sector 118 · Mohali</span></span>
+        <span class="folio">Sector 118 · Mohali</span>
         <h2 id="elevation-title">Mayfields <em>from above</em></h2>
       </div>
       <button class="expand-view" aria-haspopup="dialog" aria-controls="panorama" aria-label="View full elevation">
         <span>Full aerial view</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V3H10M14 3H21V10M21 14V21H14M10 21H3V14"/></svg>
       </button>
+    </section>
+    <section class="invitation" aria-labelledby="visit-title">
+      <div>
+        <p class="folio">Visit Mayfields</p>
+        <h2 id="visit-title">See it <em>in person</em></h2>
+      </div>
+      <div class="visit">
+        <button type="button" data-contact>Plan a site visit <span aria-hidden="true">↗</span></button>
+        <a href="tel:+919072090720">+91 90720 90720</a>
+      </div>
     </section>
   </main>
   <dialog id="panorama" aria-label="Full Mayfields elevation">
@@ -360,10 +351,11 @@
           </dl>
         </div>
         <nav class="links" aria-label="Highland projects and company">
-          <a href="https://www.highlandlifespaces.com/project-listing?category=residential">Residential</a>
-          <a href="https://www.highlandlifespaces.com/project-listing?category=commercial">Commercial</a>
-          <a href="https://www.highlandlifespaces.com/project-listing?category=industrial">Industrial</a>
-          <a href="https://www.highlandlifespaces.com/project-listing?category=hospitality">Hospitality</a>
+          <a href="#projects" data-category="Residential">Residential</a>
+          <a href="#projects" data-category="Commercial">Commercial</a>
+          <a href="#projects" data-category="Industrial">Industrial</a>
+          <a href="#projects" data-category="Hospitality">Hospitality</a>
+          <a href="#projects" data-category="Mixed-Use">Mixed-Use</a>
           <a href="https://www.highlandlifespaces.com/who-we-are">Who We Are</a>
         </nav>
         <nav class="socials" aria-label="Social media">

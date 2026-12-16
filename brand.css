@@ -5,15 +5,14 @@ img.highland-mark {
   height:.72em;
   vertical-align:baseline;
 }
-/* Keep black artwork legible over photography. */
-header:not(.solid):not(.open) > a.brand img,
-.hero-copy h1 .highland-mark,
+/* White wordmarks over the Mayfields render. */
+.hero-copy h1 .highland-mark {
+  filter:brightness(0) invert(1);
+}
 .enquiry-banner img {
   background:rgba(255,255,255,.91);
-  box-shadow:0 0 0 .065em rgba(255,255,255,.91);
+  box-shadow:0 0 0 8px rgba(255,255,255,.91);
 }
-header:not(.solid):not(.open) > a.brand img,
-.enquiry-banner img {box-shadow:0 0 0 8px rgba(255,255,255,.91)}
 .hero-copy h1 .highland-mark {
   display:block;
   width:1.86em;

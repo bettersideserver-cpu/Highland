@@ -1,9 +1,4 @@
 (() => {
-  const directory = document.querySelector('#directory');
-  document.querySelector('.menu-toggle').addEventListener('click', () => directory.showModal());
-  directory.querySelector('nav').addEventListener('click', event => {
-    if (event.target.closest('a')) directory.close();
-  });
   const panorama = document.querySelector('#panorama');
   const viewer = panorama.querySelector('.photo-scroll');
   const zoom = panorama.querySelector('.zoom');
@@ -55,39 +50,6 @@
       .5 + (event.offsetY - image.height / 2) / (image.naturalHeight * scale));
   });
   panorama.addEventListener('close', () => setZoom(false));
-  const project = document.querySelector('.residences');
-  const gallery = project.querySelector('.gallery');
-  const slides = [...gallery.querySelectorAll('.facade img')];
-  const nextView = gallery.querySelector('.preview-next img');
-  let active = 0;
-  function changeView(step) {
-    slides.forEach((img, index) => img.classList.toggle('previous', index === active));
-    active = (active + step + slides.length) % slides.length;
-    slides.forEach((img, index) => img.setAttribute('aria-hidden', index !== active));
-    gallery.querySelector('.gallery-index').textContent = [active + 1, slides.length]
-      .map(n => String(n).padStart(2, '0')).join(' / ');
-    gallery.querySelector('.gallery-name').textContent = slides[active].alt;
-    gallery.style.setProperty('--slide', active);
-    nextView.src = slides[(active + 1) % slides.length].src;
-    scheduleProject();
-  }
-  gallery.querySelector('.preview-next').addEventListener('click', () => changeView(1));
-  gallery.querySelectorAll('figcaption button').forEach((button, index) => {
-    button.addEventListener('click', () => changeView(index ? 1 : -1));
-  });
-  gallery.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') changeView(-1);
-    if (event.key === 'ArrowRight') changeView(1);
-  });
-  let swipeStart;
-  gallery.addEventListener('touchstart', event => { swipeStart = event.touches[0]; }, {passive:true});
-  gallery.addEventListener('touchend', event => {
-    if (!swipeStart || event.touches.length) return;
-    const dx = event.changedTouches[0].clientX - swipeStart.clientX;
-    const dy = event.changedTouches[0].clientY - swipeStart.clientY;
-    if (Math.abs(dx) > Math.max(45, Math.abs(dy))) changeView(dx < 0 ? 1 : -1);
-    swipeStart = null;
-  });
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = value => Math.min(1, Math.max(0, value));
   const bird = document.querySelector('#roller');
@@ -170,129 +132,22 @@
       line.setAttribute('points', points.join(' '));
     }
   }
-  const legacy = document.querySelector('.legacy');
-  const navbar = document.querySelector('.navbar');
-  const stage = legacy.querySelector('.legacy-stage');
-  const chapters = [...stage.querySelectorAll('.chapters button')];
-  const views = [...stage.querySelectorAll('.legacy-art')];
-  const caption = stage.querySelector('.legacy-caption');
-  const nextChapter = stage.querySelector('.legacy-next');
-  const captions = [
-    'Building homes for generations.',
-    'Creating space for businesses to grow.',
-    'Our next chapter begins at Mayfields.'
-  ];
-  gallery.style.setProperty('--tower', 'url("' + views[2].src + '")');
-  let current = 0;
-  function selectChapter(index) {
-    if (current === index) return;
-    views[current].classList.remove('active');
-    chapters[current].setAttribute('aria-pressed','false');
-    current = index;
-    views[index].classList.add('active');
-    chapters[index].setAttribute('aria-pressed','true');
-    stage.dataset.chapter = index;
-    caption.textContent = captions[index];
-    nextChapter.firstChild.textContent = index === 2 ? 'Explore Mayfields ' : 'Scroll to explore ';
-    if (!reduce.matches) caption.animate([
-      {opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}
-    ],{duration:710,easing:'ease-out'});
-  }
-  // The gallery changes size during the handoff. Target the stationary wrapper.
-  let handoffFrame = 0;
-  function stopHandoff() {
-    cancelAnimationFrame(handoffFrame);
-    handoffFrame = 0;
-  }
-  for (const event of ['wheel','touchstart','pointerdown','keydown','resize']) {
-    window.addEventListener(event, stopHandoff, {passive:true});
-  }
-  function visitChapter(index) {
-    stopHandoff();
-    if (index === chapters.length) {
-      const from = scrollY;
-      const distance = project.parentElement.getBoundingClientRect().top - navbar.offsetHeight;
-      const start = performance.now();
-      function advance(now) {
-        const fraction = reduce.matches ? 1 : clamp((now - start) / 1200);
-        window.scrollTo({top:from + distance * smooth(fraction),behavior:'instant'});
-        handoffFrame = fraction < 1 ? requestAnimationFrame(advance) : 0;
-      }
-      handoffFrame = requestAnimationFrame(advance);
-      return;
-    }
-    const travel = legacy.offsetHeight - stage.offsetHeight;
-    if (reduce.matches || travel <= 0) return selectChapter(index);
-    const start = legacy.getBoundingClientRect().top + scrollY;
-    window.scrollTo({top:start + travel * [0,.47,.87][index],behavior:'smooth'});
-  }
-  chapters.forEach((button,i) => button.onclick = () => visitChapter(i));
-  nextChapter.onclick = () => visitChapter(current + 1);
-  // Follow native scrolling with a short, frame-rate independent ease.
-  // Only the gallery is eased. Page position, anchors and the bird stay native.
+
+  const showcase = document.querySelector('.showcase');
   let frame = 0;
-  let previousTime = 0;
-  let progress;
   function scheduleProject() {
     if (!frame) frame = requestAnimationFrame(updateProject);
   }
-  function updateLegacy(projectTop, now) {
-    const height = stage.offsetHeight;
-    const travel = legacy.offsetHeight - height;
-    if (reduce.matches || travel <= 0) {
-      project.classList.remove('joining');
-      progress = undefined;
-      return;
-    }
-    const position = clamp(-legacy.getBoundingClientRect().top / travel);
-    selectChapter(Math.min(2, Math.floor(position * 3)));
-    const header = navbar.offsetHeight;
-    const target = projectTop <= header + 1 ? 1 : clamp((height - projectTop) / (height - header));
-    const dt = Math.min(34, Math.max(1, now - previousTime));
-    previousTime = now;
-    if (progress === undefined || projectTop < -height * .2 || projectTop > height * 1.25) {
-      progress = target;
-    }
-    progress += (target - progress) * (1 - Math.exp(-dt / 105));
-    if (Math.abs(target - progress) < .001) progress = target;
-    else scheduleProject();
 
-    const joining = progress > 0 && progress < 1;
-    project.classList.toggle('joining', joining);
-    stage.style.setProperty('--chapter-input',progress < .22 ? 'auto' : 'none');
-    if (!joining) return;
-
-    // Use the gallery's own image throughout. Compensate for actual page
-    // movement so a wheel tick never shifts the top edge of the picture.
-    const t = smooth(clamp((progress - .08) / .92));
-    const remaining = 1 - t;
-    const top = gallery.offsetTop;
-    const left = gallery.offsetLeft;
-    const endHeight = gallery.offsetHeight;
-    const style = project.style;
-    style.setProperty('--fly-top', -projectTop - top * remaining + Math.min(header,projectTop) + 'px');
-    style.setProperty('--fly-left', -left * remaining + 'px');
-    style.setProperty('--fly-height', (height - header) * remaining + endHeight * t + 'px');
-    style.setProperty('--shade', remaining);
-    style.setProperty('--tower-alpha', 1 - smooth(clamp((t - .32) / .65)));
-    style.setProperty('--gallery-input', t > .95 ? 'auto' : 'none');
-    style.setProperty('--copy-in', smooth(clamp((t - .32) / .60)));
-    style.setProperty('--details', smooth(clamp((t - .64) / .36)));
-    legacy.style.setProperty('--legend', 1 - smooth(clamp(progress / .35)));
-    legacy.style.setProperty('--pin', (height - projectTop) + 'px');
-  }
-  let lastExit;
-  function updateProject(now = performance.now()) {
+  function updateProject() {
     frame = 0;
     if (flightPending) updateFlight();
     flightPending = false;
-    const projectRect = project.getBoundingClientRect();
-    updateLegacy(projectRect.top, now);
-    const exit = reduce.matches ? 0 : clamp((navbar.offsetHeight - projectRect.top) / projectRect.height);
-    if (exit !== lastExit) {
-      project.style.setProperty('--drift', (exit * 1.5) + '%');
-      lastExit = exit;
+
+    if (showcase.getBoundingClientRect().bottom > 0) {
+      showcase.style.setProperty('--shift', (reduce.matches ? 0 : scrollY * .18) + 'px');
     }
+
   }
   let flightPending = true;
   function onViewportChange() {
@@ -303,4 +158,66 @@
   window.addEventListener('resize', onViewportChange);
   reduce.addEventListener('change', onViewportChange);
   updateProject();
+})();
+
+(() => {
+  const section = document.querySelector('#legacy');
+  const content = section.querySelector('.heritage-story');
+  const dates = [...section.querySelectorAll('button')];
+  const history = [
+    [content.querySelector('h3').innerHTML,content.querySelector('p').textContent],
+    ['Our first <em>plots of land</em>', 'In 2005 we acquired our first sites and began developing residential plots. It was our first step into real estate.'],
+    ['A neighbourhood <em>takes shape</em>', 'By 2016, more than 1,000 families had found a home at Park Terraces in Zirakpur.'],
+    ['A new address <em>for business</em>', 'Tricity Trade Tower opened in 2019, bringing twelve floors of commercial space to the Patiala highway in Zirakpur.'],
+    ['Villa living <em>in Zirakpur</em>', 'In 2021 we launched Luxuria, a collection of 41 villas in Zirakpur. Each home spans two levels on a 150-square-yard plot.'],
+    ['Room for <em>industry</em>', 'In 2024 we announced Industrial City in Lalru, bringing industrial plots, commercial spaces and homes together on more than 100 acres.']
+  ];
+  dates.forEach((button,index) => {
+    button.onclick = () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      dates.forEach(date => date.setAttribute('aria-pressed',date === button));
+      section.style.setProperty('--travel',index * 100 / (dates.length - 1) + '%');
+      content.querySelector('h3').innerHTML = history[index][0];
+      content.querySelector('p').textContent = history[index][1];
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        content.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:550,easing:'ease-out'});
+      }
+    };
+  });
+})();
+
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('in');
+      reveal.unobserve(target);
+    }
+  }, {rootMargin:'0px 0px -5% 0px'});
+  const blocks = '.archive-intro, .archive figure, .heritage-copy, .collection, .space-preview, .design-copy, .inspiration-note, .elevation-caption, .invitation>div, .footer-top, .wordmark';
+  document.querySelectorAll(blocks).forEach(el => {
+    el.classList.add('enter');
+    if (el.matches('.archive-right,.mineral,.visit')) el.style.setProperty('--delay','.12s');
+    reveal.observe(el);
+  });
+  const archive = document.querySelector('.archive');
+  const images = archive.querySelectorAll('img');
+  let pending = false;
+  function drift() {
+    pending = false;
+    const box = archive.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) return;
+    const t = (innerHeight - box.top) / (innerHeight + box.height);
+    images.forEach((image,i) => image.style.setProperty('--drift',(-7.5 + (reduced.matches ? 0 : (t-.5)*(i ? 8 : 14)))+'%'));
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(drift);
+  }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  reduced.addEventListener('change',schedule);
+  drift();
 })();

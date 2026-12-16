@@ -17,6 +17,12 @@ const previews = {
   'Who We Are': ['Our story', '30+ years of building', villas]
 };
 
+if(document.querySelector('#projects')) Object.assign(previews,{
+  Commercial:['Tricity Trade Tower','Zirakpur',office],
+  Industrial:['Industrial City','Lalru','spaces/Industrial.png'],
+  Hospitality:['Orchid Hotel','Zirakpur','spaces/Rectangle_123_12_2cbfe156e5.png'],
+  'Mixed-Use':['Kingsfield','Morinda','spaces/Mixed-Use.png']
+});
 const footerLinks = document.querySelector('.footer .links');
 let activePreview;
 function showPreview(link) {

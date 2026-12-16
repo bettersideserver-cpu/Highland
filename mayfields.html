@@ -8,28 +8,52 @@
 <link rel="preload" as="image" href="project/view-99.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="project.css?v=black">
+<link rel="stylesheet" href="project.css?v=nav">
 <link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="daylight.css">
-<script src="project.js?v=contact" defer></script>
+<script src="project.js?v=nav" defer></script>
 <link rel="stylesheet" href="atlas.css?v=black">
 <script src="atlas.js" defer></script>
 <script src="motion.js" defer></script>
   <link rel="stylesheet" href="footer.css?v=black">
   <script src="footer.js" defer></script>
-  <link rel="stylesheet" href="brand.css?v=black">
-<link rel="stylesheet" href="contact.css?v=3">
+  <link rel="stylesheet" href="brand.css?v=nav">
+<link rel="stylesheet" href="navigation.css">
+  <script src="navigation.js" defer></script>
+  <link rel="stylesheet" href="contact.css?v=3">
   <script src="contact.js?v=black" defer></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="./" aria-label="Highland home"><img src="highland.svg?v=black" alt="Highland"></a>
-  <nav id="nav" aria-label="Project navigation">
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Highland home">
+      <div class="anniversary"><span>30+ <small>Years</small></span></div>
+      <img src="highland.svg?v=black" alt="Highland">
+    </a>
+    <div class="company-nav">
+      <button class="menu-toggle" aria-haspopup="dialog" aria-controls="directory"><span aria-hidden="true"></span>Menu</button>
+      <a href="tel:+919072090720">+91 90720 90720</a>
+      <button class="enquire" aria-haspopup="dialog" data-contact aria-controls="enquiry">Enquire <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <dialog id="directory" aria-label="Highland menu">
+    <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
+    <a class="menu-project" href="#top" aria-label="Explore Highland Mayfields in Sector 118, Mohali">
+      <img src="Renders/Website Images/All 1920 X 1080/7.jpg" alt="">
+      <span><small>Ongoing project · Mohali</small>Mayfields <i aria-hidden="true">↗</i></span>
+    </a>
+    <nav aria-label="Highland Lifespaces">
+      <a href="index.html#legacy">Our legacy</a>
+      <a href="https://www.highlandlifespaces.com/who-we-are">About <img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"></a>
+      <a href="#top">Mayfields <small>Ongoing project</small></a>
+      <a href="index.html#projects">Our portfolio</a>
+      <a href="index.html#elevation">Aerial view</a>
+      <a href="#company-footer">Contact</a>
+      <div class="section-links" role="group" aria-label="Mayfields sections">
     <a href="#overview">Overview</a><a href="#homes">Residences</a><a href="#plans">Floor plans</a><a href="#life">Amenities</a><a href="#location">Location</a>
-  </nav>
-  <button class="enquire" data-contact>Enquire now <span>↗</span></button>
-  <button class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
-</header>
+      </div>
+    </nav>
+  </dialog>
+
 <main>
   <div class="opening" id="top">
     <div class="opening-frame">

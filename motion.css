@@ -1,10 +1,6 @@
 /* Each pinned chapter uses the document's own scroll position. */
 .opening{position:relative;background:#2a211b;color:#f8f4eb;--g:2.3vw}
 .opening-frame{isolation:isolate}
-header.solid{background:#fffffff2;backdrop-filter:blur(15px)}
-header.glass:not(.open){background:#2a211b66;color:white;backdrop-filter:blur(14px);border-color:#ffffff38}
-header.glass:not(.open) .brand img{filter:none}
-header.glass:not(.open) .enquire:hover{background:white;color:var(--ink)}
 .architecture{
   padding:4vw var(--g);
   background:linear-gradient(90deg,transparent 33.27%,#f4f2df1a 33.3%,transparent 33.39%,transparent 66.6%,#f4f2df1a 66.65%,transparent 66.73%);

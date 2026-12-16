@@ -2,15 +2,6 @@ const $ = s => document.querySelector(s)
 const all = s => [...document.querySelectorAll(s)]
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const header = $('header')
-function menu(open){
-  header.classList.toggle('open',open)
-  $('.menu').setAttribute('aria-expanded',open)
-}
-$('.menu').onclick=()=>menu(!header.classList.contains('open'))
-header.onclick=e=>{if(e.target.closest('a')) menu(false)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape') menu(false)})
-const nav=all('header nav a')
-const chapters=nav.map(link=>$(link.hash))
 function destination(el){
   if(el.id==='overview' && getComputedStyle($('.opening-frame')).position==='sticky'){
     return $('.opening').getBoundingClientRect().bottom-$('.opening-frame').offsetHeight
@@ -21,25 +12,6 @@ all('a[href="#overview"]').forEach(link=>link.addEventListener('click',e=>{
   e.preventDefault()
   window.scrollTo({top:scrollY+destination($('#overview')),behavior:motion.matches?'instant':'smooth'})
 }))
-let queued=false
-function scrollEffects(){
-  queued=false
-  const y=scrollY
-  const inOpening=y<$('.opening').offsetHeight-header.offsetHeight
-  const active=chapters.findLastIndex(el=>destination(el)<=60)
-  header.classList.toggle('solid',y>50&&!inOpening)
-  header.classList.toggle('glass',y>50&&inOpening)
-  nav.forEach((link,i)=>{
-    if(i===active) link.setAttribute('aria-current','location')
-    else link.removeAttribute('aria-current')
-  })
-}
-addEventListener('scroll',()=>{
-  if(!queued) requestAnimationFrame(scrollEffects)
-  queued=true
-},{passive:true})
-addEventListener('resize',scrollEffects)
-scrollEffects()
 const observer=new IntersectionObserver(entries=>entries.forEach(({isIntersecting,target})=>{
   if(isIntersecting){target.classList.add('shown');observer.unobserve(target)}
 }),{threshold:.09})
@@ -144,7 +116,7 @@ all('.arrows button').forEach((btn,i)=>btn.onclick=()=>{
   const left=i?(pos>=max-2?0:pos+step):(pos<=2?max:pos-step)
   reel.scrollTo({left,behavior:motion.matches?'instant':'smooth'})
 })
-all('[data-contact]').forEach(btn=>btn.addEventListener('click',()=>menu(false)))
+
 all('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 all('dialog').forEach(d=>d.onclick=e=>{
   const rect=d.getBoundingClientRect()
