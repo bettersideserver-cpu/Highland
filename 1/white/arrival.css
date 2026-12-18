@@ -1,0 +1,46 @@
+.arrival {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:grid;
+  place-items:center;
+  background:#faf8f2;
+  pointer-events:auto;
+  isolation:isolate;
+  animation:arrival-out .55s 1.95s ease both;
+}
+.arrival:not(.ready), .arrival:not(.ready) * {animation-play-state:paused}
+.arrival:not(.ready) .arrival-mark {visibility:hidden}
+.arrival.logo-only .arrival-window {display:none}
+.arrival-mark {
+  position:relative;
+  width:clamp(220px,42vw,640px);
+  max-width:77vw;
+  will-change:opacity,transform;
+  animation:arrival-rise 1.25s cubic-bezier(.2,.7,.18,1) both;
+}
+.arrival-mark img {display:block;width:100%;height:auto}
+.arrival-window {
+  position:absolute;
+  inset:0;
+  width:100%;height:100%;
+  will-change:clip-path;
+  animation:arrival-ink .85s .9s cubic-bezier(.56,0,.24,1) both;
+}
+.arrival-scene {
+  animation:arrival-pan 1.85s ease-out both;
+}
+@keyframes arrival-pan {from {transform:translateX(-3%)} to {transform:translateX(3%)}}
+@keyframes arrival-ink {from {clip-path:inset(0)} to {clip-path:inset(0 0 0 100%)}}
+@keyframes arrival-rise {from {opacity:0;transform:translateY(8px)} 28% {opacity:1} to {opacity:1;transform:translateY(0)}}
+@keyframes arrival-out {from {opacity:1} to {opacity:0}}
+@media (prefers-reduced-motion:reduce) {.arrival {display:none}}
+.arrival-mark span {
+  position:absolute;top:calc(100% + clamp(12px,1.5vw,25px));width:100%;
+  display:flex;justify-content:center;align-items:center;gap:1.6em;
+  font:500 clamp(9px,.85vw,14px)/1.3 "Segoe UI",sans-serif;
+  text-transform:uppercase;letter-spacing:.47em;color:#836b46;
+}
+.arrival-mark span::before,.arrival-mark span::after {
+  content:"";width:11%;height:1px;background:#bca883;
+}

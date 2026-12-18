@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Highland Lifespaces</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="story.css?v=nav">
+
+  <script src="story.js?v=nav" defer></script>
+  <style>
+    body { margin: 0; background: #fff; display: flex; flex-direction: column; min-height: 100dvh; }
+    .navbar::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: white;
+      animation: uncover .68s 2.26s var(--ease) both;
+    }
+    .brand {animation: appear .45s ease-out both, dock 2.8s linear backwards}
+    .anniversary {animation: appear .28s 1.21s backwards}
+    .anniversary span {animation: emerge .62s 1.21s cubic-bezier(.22,.75,.2,1) backwards}
+    @keyframes appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes emerge {
+      from { transform: translateX(150%); }
+    }
+    @keyframes dock {
+      /* Stop at .91s, reveal the anniversary at 1.21s, dock at 2.1s. */
+      0%, 16%, 32.5%, 75% {
+        top: 50vh;
+        top: 50dvh;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(87vw, 98vh, clamp(420px, 55vw, 888px));
+        animation-timing-function: var(--ease);
+      }
+      0%, 16% { transform: translate(-64%, -50%); }
+    }
+    @keyframes uncover {
+      from { clip-path: inset(0); }
+      to { clip-path: inset(0 0 calc(100% - var(--height)) 0); visibility: hidden; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .navbar::before { content: none; }
+      .brand, .anniversary, .anniversary span { animation: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Poppins:wght@300;400;500&amp;display=swap">
+  <link rel="stylesheet" href="footer.css?v=black">
+  <script src="footer.js?v=assets" defer></script>
+  <link rel="stylesheet" href="brand.css?v=black">
+<link rel="stylesheet" href="navigation.css">
+  <script src="navigation.js" defer></script>
+  <link rel="stylesheet" href="contact.css?v=assets">
+  <script src="contact.js?v=black" defer></script>
+  <link rel="stylesheet" href="showcase.css?v=collection">
+  <script defer src="showcase.js?v=assets"></script>
+  <link rel="stylesheet" href="legacy.css?v=ivory">
+  <link rel="stylesheet" href="hero.css?v=draft">
+  <script defer src="hero.js?v=draft"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <div class="anniversary"><span>30+ <small>Years</small></span></div>
+      <img src="highland.svg?v=black" alt="Highland">
+    </div>
+    <div class="company-nav">
+      <button class="menu-toggle" aria-haspopup="dialog" aria-controls="directory"><span aria-hidden="true"></span>Menu</button>
+      <a href="tel:+919072090720">+91 90720 90720</a>
+      <button class="enquire" aria-haspopup="dialog" data-contact aria-controls="enquiry">Enquire <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <dialog id="directory" aria-label="Highland menu">
+    <form method="dialog"><button autofocus>Close <span aria-hidden="true">×</span></button></form>
+    <a class="menu-project" href="mayfields.html" aria-label="Explore Highland Mayfields in Sector 118, Mohali">
+      <img src="assets/mayfields/evening.jpg" alt="">
+      <span><small>Ongoing project · Mohali</small>Mayfields <i aria-hidden="true">↗</i></span>
+    </a>
+    <nav aria-label="Highland Lifespaces">
+      <a href="#legacy">Our legacy</a>
+      <a href="https://www.highlandlifespaces.com/who-we-are">About <img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"></a>
+      <a href="mayfields.html">Mayfields <small>Ongoing project</small></a>
+      <a href="#projects">Our portfolio</a>
+      <a href="#elevation">Aerial view</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </dialog>
+  <main class="story">
+    <section class="township" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="township-title" aria-label="30+ Years"><span class="township-figure">30<sup>+</sup></span> <span class="township-years">Years</span></h1>
+      <div class="township-view" aria-hidden="true">
+        <div class="township-stage">
+          <video class="township-film" autoplay muted loop playsinline preload="auto" poster="hero/township.jpg" width="1920" height="1080" tabindex="-1" disablepictureinpicture>
+            <source src="hero/township-sm.mp4" type="video/mp4" media="(max-width: 700px)">
+            <source src="hero/township.mp4" type="video/mp4">
+          </video>
+          <img class="township-plot plot-draft draft-apartments" src="hero/draft-apartments.webp" width="694" height="271" alt="" decoding="async">
+          <img class="township-plot plot-draft draft-office" src="hero/draft-office.webp" width="579" height="418" alt="" decoding="async">
+          <img class="township-plot plot-draft draft-hotel" src="hero/draft-hotel.webp" width="342" height="225" alt="" decoding="async">
+          <img class="township-plot plot-draft draft-mall" src="hero/draft-mall.webp" width="590" height="248" alt="" decoding="async">
+          <img class="township-plot plot-draft draft-gate" src="hero/draft-gate.webp" width="876" height="291" alt="" decoding="async">
+          <img class="township-plot plot-apartments" src="hero/plot-apartments.webp" width="737" height="297" alt="" decoding="async">
+          <img class="township-plot plot-office" src="hero/plot-office.webp" width="589" height="464" alt="" decoding="async">
+          <img class="township-plot plot-hotel" src="hero/plot-hotel.webp" width="436" height="237" alt="" decoding="async">
+          <img class="township-plot plot-mall" src="hero/plot-mall.webp" width="697" height="270" alt="" decoding="async">
+          <img class="township-plot plot-gate" src="hero/plot-gate.webp" width="919" height="319" alt="" decoding="async">
+        </div>
+      </div>
+    </section>
+    <section id="legacy" aria-labelledby="heritage-title">
+      <div class="archive">
+        <figure class="archive-left">
+          <div><img src="3a2bfcbf7c72f4be967fb71bcd59b1feae2f2a5a_040b2d410b.jpg" loading="lazy" alt="Luxuria villa balconies at dusk"></div>
+          <figcaption>Luxuria <span>Zirakpur</span></figcaption>
+        </figure>
+        <div class="archive-intro">
+          <p class="folio">Our legacy</p>
+          <h2 id="heritage-title">30<sup>+</sup> <em>Years</em></h2>
+          <p>From our first paper mill to homes and workplaces across Punjab, our story spans three decades.</p>
+        </div>
+        <figure class="archive-right">
+          <div><img src="Rectangle_123_1_1dea4f50d7.png" loading="lazy" alt="Glass façade of Tricity Trade Tower"></div>
+          <figcaption>Tricity Trade Tower <span>Zirakpur</span></figcaption>
+        </figure>
+      </div>
+      <div class="heritage-copy">
+        <div class="heritage-dates" role="group" aria-label="Explore milestones by year">
+          <button aria-pressed="true">1993</button>
+          <button aria-pressed="false">2005</button>
+          <button aria-pressed="false">2016</button>
+          <button aria-pressed="false">2019</button>
+          <button aria-pressed="false">2021</button>
+          <button aria-pressed="false">2024</button>
+        </div>
+        <div class="heritage-story" aria-live="polite" aria-atomic="true">
+          <h3>Our first <em>paper mill</em></h3>
+          <p>In 1993, the group opened its first paper mill. It would be another twelve years before we acquired our first land for housing.</p>
+        </div>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="spaces-heading">
+      <div class="portfolio">
+        <div class="collection">
+          <p class="folio">Our portfolio</p>
+          <h2 id="spaces-heading">Find your <em>space</em></h2>
+          <div class="space-panels" role="group" aria-label="Filter projects by category">
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Residential">Residential<sup></sup><span aria-hidden="true">↗</span></button>
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Commercial">Commercial<sup></sup><span aria-hidden="true">↗</span></button>
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Industrial">Industrial<sup></sup><span aria-hidden="true">↗</span></button>
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Hospitality">Hospitality<sup></sup><span aria-hidden="true">↗</span></button>
+            <button type="button" aria-pressed="false" aria-controls="matches" data-type="Mixed-Use">Mixed-Use<sup></sup><span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <button class="space-preview" aria-controls="matches">
+          <img loading="lazy" src="assets/mayfields/courtyard.jpg" alt="">
+          <img loading="lazy" src="spaces/Commercial.png" alt="">
+          <img loading="lazy" src="spaces/Industrial.png" alt="">
+          <img loading="lazy" src="spaces/Hospitality.png" alt="">
+          <img loading="lazy" src="spaces/Mixed-Use.png" alt="">
+          <span></span>
+        </button>
+      </div>
+      <div id="matches" hidden>
+        <div class="match-head"><h3 aria-live="polite"></h3><button class="clear">All projects</button><button class="dismiss" aria-label="Close results">×</button></div>
+        <div class="match-list"></div>
+      </div>
+    </section>
+    <section class="inspiration" id="inspiration" aria-labelledby="design-title">
+      <div class="scene">
+        <header class="design-copy">
+          <span class="folio">Mayfields · Design inspiration</span>
+          <h2 id="design-title">Drawn from <em>nature</em></h2>
+        </header>
+        <div class="inspiration-note plumage">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M5 59Q20 46 48 17M14 51Q8 24 38 12Q50 7 59 5Q59 21 51 32L41 34L47 36Q34 51 14 51Z"/>
+            <path d="M19 46Q15 36 22 25M24 41Q21 30 29 20M30 35Q29 24 36 16M36 29L41 15M41 24L50 12M21 45L35 43M26 39L39 37M34 31L50 28M39 26L54 20M44 21L55 15"/>
+          </svg>
+          <h3>The Indian Roller</h3>
+          <p>A flash of blue as the roller spreads its wings inspired the teal and aquamarine accents at Mayfields.</p>
+        </div>
+        <div class="art">
+          <svg viewBox="452 215 400 310" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Indian Roller spreading its wings">
+            <defs>
+            <linearGradient id="ink-flow" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="490" y2="620">
+              <stop stop-color="#204f45"/>
+              <stop offset="1" stop-color="#fff"/>
+            </linearGradient>
+            <g id="perch" fill="white">
+              <path d="M666 505Q638 474 629 449C624 432 618 426 606 420L562 393Q550 387 546 377L513 325Q510 321 507 325T508 331L536 374Q540 380 532 378L523 374Q517 373 519 377L539 385C545 387 549 400 565 407L602 429Q611 433 616 449Q624 470 646 505"/>
+              <path d="M596 426l-6 7"/>
+              <path d="M536 374l2-8"/>
+            </g>
+            </defs>
+            <g id="roller">
+            <g>
+              <path d="M661 416Q654 405 642 405L627 401Q622 399 620 395Q626 394 635 397L652 404Q638 394 635 369C632 347 613 342 604 320Q609 308 621 313C618 304 636 299 648 303Q661 305 666 317L675 337Q675 352 688 364Q706 381 714 408L730 420L712 417Q729 438 716 435Q717 444 703 437Q700 445 683 428"/>
+              <path d="M622 313Q631 309 638 317Q649 312 661 314Q648 302 636 311"/>
+              <path d="M642 314a3.2 3.2 0 1 1 6.4 0a3.2 3.2 0 1 1-6.4 0"/>
+              <path d="M604 320Q620 318 629 323L624 325L609 324"/>
+              <path d="M630 327Q631 340 644 343"/>
+              <path d="M638 326Q644 336 655 337"/>
+              <path d="M650 326Q655 330 668 330"/>
+              <path d="M657 334L668 335"/>
+              <path d="M658 341Q665 344 671 340"/>
+              <path d="M648 341Q660 350 670 347"/>
+              <path d="M642 346Q649 352 657 352"/>
+              <path d="M639 350Q644 357 650 358"/>
+              <path d="M678 389Q686 399 684 409"/>
+              <path d="M685 421L661 416"/>
+              <path d="M660 427Q659 417 670 416Q668 410 679 412Q695 405 692 411L681 415L685 424Q686 430 682 428L676 418L670 425Q666 424 670 420Q665 419 660 427"/>
+              <path d="M622 396Q625 404 637 408L643 418Q646 414 643 408Q655 415 653 405"/>
+              <path d="M692 425Q696 432 699 428"/>
+              <path d="M701 421L707 426"/>
+            </g>
+            <g class="wing-left">
+              <path d="M605 320Q600 313 594 310Q567 304 549 311Q514 312 472 333C465 337 469 342 480 338L505 328"/>
+              <path d="M514 323Q560 303 598 320L602 322"/>
+              <path d="M505 329Q474 347 470 354Q472 361 510 335"/>
+              <path d="M509 337Q470 364 475 369Q480 375 515 344"/>
+              <path d="M515 346Q483 377 488 379Q496 386 520 352"/>
+              <path d="M521 354Q499 386 505 387Q509 389 519 380"/>
+              <path d="M513 383Q513 393 528 382"/>
+              <path d="M521 387Q525 393 537 386"/>
+              <path d="M535 389Q535 396 548 394"/>
+              <path d="M515 330L542 319Q539 325 550 324Q549 331 559 326Q559 333 568 327Q569 337 577 331Q577 338 585 333Q586 341 593 336Q594 342 601 338L617 347"/>
+              <path d="M543 324Q532 329 520 339"/>
+              <path d="M551 328L525 347"/>
+              <path d="M557 330L531 356"/>
+              <path d="M564 332Q545 350 538 367"/>
+              <path d="M573 335Q553 366 548 379Q549 383 555 385L579 337"/>
+              <path d="M584 338L559 388Q561 392 566 393L588 340"/>
+              <path d="M591 340L571 395Q575 401 581 397L595 342"/>
+              <path d="M598 344L584 397Q591 405 595 397L601 345"/>
+              <path d="M604 346L598 399Q604 405 609 399L607 347"/>
+              <path d="M611 348L611 399Q617 407 622 402L615 348"/>
+              <path d="M618 351L627 394"/>
+              <path d="M623 354L634 396"/>
+            </g>
+            <g class="wing-right">
+              <path d="M676 333C699 322 695 275 728 270Q760 247 803 237C814 235 805 244 788 251L734 272"/>
+              <path d="M704 295Q715 276 727 271"/>
+              <path d="M678 336Q692 331 701 301Q709 297 706 307Q712 305 707 314Q714 314 709 322Q715 323 708 327Q714 332 705 334Q711 340 699 340Q705 345 690 345Q707 347 711 355Q715 347 713 340"/>
+              <path d="M692 352Q705 358 707 368"/>
+              <path d="M709 296Q733 269 739 280Q741 286 720 292Q748 284 733 295L720 298Q743 294 726 304Q737 306 727 311Q738 316 728 320Q736 326 727 327Q734 333 726 335Q733 343 724 343Q728 354 721 353Q725 367 718 369Q718 383 701 382"/>
+              <path d="M744 271C775 254 824 243 825 248Q829 251 808 261Q781 262 750 277"/>
+              <path d="M750 278Q836 252 832 266Q831 271 818 275L752 282"/>
+              <path d="M753 283Q840 268 834 282Q831 287 817 288L752 288"/>
+              <path d="M748 288Q840 284 833 294Q829 304 819 302L746 294"/>
+              <path d="M744 295Q837 305 823 312Q821 320 809 316L742 299"/>
+              <path d="M737 302L811 318Q824 322 811 331Q808 334 799 330L733 306"/>
+              <path d="M733 308L806 334Q815 340 803 344L731 314"/>
+              <path d="M731 316L800 346Q805 354 793 357L732 323"/>
+              <path d="M730 325L789 359Q793 369 782 370L729 332"/>
+              <path d="M728 335L780 372Q779 382 770 380L726 341"/>
+              <path d="M726 344L767 382Q767 391 756 390L724 351"/>
+              <path d="M724 354L753 393Q751 399 743 397L722 363"/>
+              <path d="M720 368L740 400Q737 405 730 402L715 375"/>
+              <path d="M713 380Q727 401 735 406Q719 411 704 384"/>
+            </g>
+            <g class="tail">
+              <path d="M714 407Q754 416 793 423Q806 427 796 435Q790 440 731 418"/>
+              <path d="M729 419L788 439Q800 448 786 452L727 425"/>
+              <path d="M719 423L782 455Q789 469 771 466L719 430"/>
+              <path d="M718 433L765 469Q772 484 751 477L714 437"/>
+              <path d="M710 439L746 477Q755 490 732 482L704 441"/>
+              <path d="M701 441L727 484Q728 495 713 488L693 440"/>
+              <path d="M691 439L707 486Q704 496 691 488L685 432"/>
+              <path d="M684 430L689 486Q689 493 677 490Q672 490 673 480L680 426"/>
+              <path d="M677 423L672 481Q664 494 657 483L672 424"/>
+            </g>
+            </g>
+            <use href="#perch"/>
+          </svg>
+        </div>
+        <div class="inspiration-note mineral">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M19 8H45L59 22V42L45 56H19L5 42V22ZM23 16H41L50 25V39L41 48H23L14 39V25Z"/>
+            <path d="M19 8L23 16L5 22L14 25L5 42L14 39L19 56L23 48L45 56L41 48L59 42L50 39L59 22L50 25L45 8L41 16L19 8M23 16L14 39L41 48L50 25Z"/>
+          </svg>
+          <h3>Green Aventurine</h3>
+          <p>The gemstone’s deep green grounds the palette, softened by warm metallic finishes and neutral tones.</p>
+        </div>
+      </div>
+    </section>
+    <section class="elevation" id="elevation" aria-labelledby="elevation-title">
+      <div class="aerial">
+        <img src="poto.png" width="2408" height="1696" alt="Aerial view of Highland Mayfields, with residential towers surrounding landscaped gardens">
+        <img class="colour" src="poto.png" width="2408" height="1696" alt="">
+        <div class="landmarks" role="group" aria-label="Explore details of Mayfields" inert>
+          <button data-x=".164" data-y=".49" aria-haspopup="dialog" aria-controls="panorama"><span>Residences</span></button>
+          <button data-x=".35" data-y=".57" aria-haspopup="dialog" aria-controls="panorama"><span>Gardens</span></button>
+          <button data-x=".702" data-y=".472" aria-haspopup="dialog" aria-controls="panorama"><span>Twin towers</span></button>
+        </div>
+      </div>
+      <div class="elevation-caption">
+        <span class="folio">Sector 118 · Mohali</span>
+        <h2 id="elevation-title">Mayfields <em>from above</em></h2>
+      </div>
+      <button class="expand-view" aria-haspopup="dialog" aria-controls="panorama" aria-label="View full elevation">
+        <span>Full aerial view</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V3H10M14 3H21V10M21 14V21H14M10 21H3V14"/></svg>
+      </button>
+    </section>
+    <section class="invitation" aria-labelledby="visit-title">
+      <div>
+        <p class="folio">Visit Mayfields</p>
+        <h2 id="visit-title">See it <em>in person</em></h2>
+      </div>
+      <div class="visit">
+        <button type="button" data-contact>Plan a site visit <span aria-hidden="true">↗</span></button>
+        <a href="tel:+919072090720">+91 90720 90720</a>
+      </div>
+    </section>
+  </main>
+  <dialog id="panorama" aria-label="Full Mayfields elevation">
+    <div class="view-label" aria-live="polite"></div>
+    <div class="photo-scroll" tabindex="0">
+      <img src="poto.png" width="2408" height="1696" alt="Highland Mayfields towers and gardens seen from above">
+    </div>
+    <form method="dialog">
+      <button type="button" class="zoom" aria-label="Zoom in">+</button>
+      <button aria-label="Close full elevation" autofocus>×</button>
+    </form>
+  </dialog>
+  <footer class="footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-contact">
+          <form id="newsletter">
+            <label for="subscriber"><img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"> newsletter</label>
+            <div class="email-line">
+              <input type="email" id="subscriber" placeholder="Enter your email address" autocomplete="email" required>
+              <button aria-label="Request subscription by email" title="Open your email app">
+                <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true">
+                  <path d="M1 12H24M14 2L24 12L14 22" stroke="currentColor" stroke-width="1.6" fill="none"/>
+                </svg>
+              </button>
+            </div>
+            <output aria-live="polite"></output>
+          </form>
+          <dl>
+            <div><dt>Head Office</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Highland+Lifespaces+SCO+159+160+Sector+117+Mohali">SCO 159–160, 2nd Floor<br>Sector 117, Mohali</a></dd></div>
+            <div><dt>Email Us</dt><dd><a href="mailto:marketing@highlandlifespaces.com">marketing@highlandlifespaces.com</a></dd></div>
+            <div><dt>Call Us</dt><dd><a href="tel:+919072090720">+91 90720 90720</a></dd></div>
+          </dl>
+        </div>
+        <nav class="links" aria-label="Highland projects and company">
+          <a href="#projects" data-category="Residential">Residential</a>
+          <a href="#projects" data-category="Commercial">Commercial</a>
+          <a href="#projects" data-category="Industrial">Industrial</a>
+          <a href="#projects" data-category="Hospitality">Hospitality</a>
+          <a href="#projects" data-category="Mixed-Use">Mixed-Use</a>
+          <a href="https://www.highlandlifespaces.com/who-we-are">Who We Are</a>
+        </nav>
+        <nav class="socials" aria-label="Social media">
+          <a href="https://www.facebook.com/highlandlifespacesoff">Facebook</a>
+          <a href="https://www.instagram.com/highlandlifespaces/">Instagram</a>
+          <a href="https://www.linkedin.com/company/highlandlifespacesofficial/">LinkedIn</a>
+          <a href="https://x.com/HighlandLSpaces">X</a>
+        </nav>
+      </div>
+      <div class="wordmark"><img src="highland.svg?v=black" alt="Highland"></div>
+      <div class="legal">
+        <a href="https://www.highlandlifespaces.com/privacy-policy">Privacy Policy</a>
+        <a href="https://www.highlandlifespaces.com/insight-center">Insight Center</a>
+        <a href="https://www.highlandlifespaces.com/"><img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"> Lifespaces</a>
+        <span>© 2026 <img class="highland-mark" src="highland.svg?v=black" width="176" height="27" alt="Highland"> Lifespaces</span>
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>
+
+

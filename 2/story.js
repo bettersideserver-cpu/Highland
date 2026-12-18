@@ -144,7 +144,7 @@
     if (flightPending) updateFlight();
     flightPending = false;
 
-    if (showcase.getBoundingClientRect().bottom > 0) {
+    if (showcase && showcase.getBoundingClientRect().bottom > 0) {
       showcase.style.setProperty('--shift', (reduce.matches ? 0 : scrollY * .18) + 'px');
     }
 
@@ -161,33 +161,6 @@
 })();
 
 (() => {
-  const section = document.querySelector('#legacy');
-  const content = section.querySelector('.heritage-story');
-  const dates = [...section.querySelectorAll('button')];
-  const history = [
-    [content.querySelector('h3').innerHTML,content.querySelector('p').textContent],
-    ['Our first <em>plots of land</em>', 'In 2005 we acquired our first sites and began developing residential plots. It was our first step into real estate.'],
-    ['A neighbourhood <em>takes shape</em>', 'By 2016, more than 1,000 families had found a home at Park Terraces in Zirakpur.'],
-    ['A new address <em>for business</em>', 'Tricity Trade Tower opened in 2019, bringing twelve floors of commercial space to the Patiala highway in Zirakpur.'],
-    ['Villa living <em>in Zirakpur</em>', 'In 2021 we launched Luxuria, a collection of 41 villas in Zirakpur. Each home spans two levels on a 150-square-yard plot.'],
-    ['Room for <em>industry</em>', 'In 2024 we announced Industrial City in Lalru, bringing industrial plots, commercial spaces and homes together on more than 100 acres.']
-  ];
-  dates.forEach((button,index) => {
-    button.onclick = () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      dates.forEach(date => date.setAttribute('aria-pressed',date === button));
-      section.style.setProperty('--travel',index * 100 / (dates.length - 1) + '%');
-      content.querySelector('h3').innerHTML = history[index][0];
-      content.querySelector('p').textContent = history[index][1];
-      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-        content.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:550,easing:'ease-out'});
-      }
-    };
-  });
-})();
-
-(() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const reveal = new IntersectionObserver(entries => {
     for (const {target,isIntersecting} of entries) {
       if (!isIntersecting) continue;
@@ -195,29 +168,10 @@
       reveal.unobserve(target);
     }
   }, {rootMargin:'0px 0px -5% 0px'});
-  const blocks = '.archive-intro, .archive figure, .heritage-copy, .collection, .space-preview, .design-copy, .inspiration-note, .elevation-caption, .invitation>div, .footer-top, .wordmark';
+  const blocks = '.collection, .space-preview, .design-copy, .inspiration-note, .elevation-caption, .invitation>div, .footer-top, .wordmark';
   document.querySelectorAll(blocks).forEach(el => {
     el.classList.add('enter');
-    if (el.matches('.archive-right,.mineral,.visit')) el.style.setProperty('--delay','.12s');
+    if (el.matches('.mineral,.visit')) el.style.setProperty('--delay','.12s');
     reveal.observe(el);
   });
-  const archive = document.querySelector('.archive');
-  const images = archive.querySelectorAll('img');
-  let pending = false;
-  function drift() {
-    pending = false;
-    const box = archive.getBoundingClientRect();
-    if (box.bottom < 0 || box.top > innerHeight) return;
-    const t = (innerHeight - box.top) / (innerHeight + box.height);
-    images.forEach((image,i) => image.style.setProperty('--drift',(-7.5 + (reduced.matches ? 0 : (t-.5)*(i ? 8 : 14)))+'%'));
-  }
-  function schedule() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(drift);
-  }
-  addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule);
-  reduced.addEventListener('change',schedule);
-  drift();
 })();

@@ -1,0 +1,79 @@
+/* Highland palette sampled from the supplied burgundy and gold references. */
+:root {
+  --wine:#581315;
+  --claret:#3a0204;
+  --cocoa:#271b18;
+  --gold:#be9e61;
+  --champagne:#ead6ac;
+  --ivory:#fff8e9;
+  --gold-ink:#79551e;
+  --forest:var(--wine);
+  --bronze:var(--gold-ink);
+}
+::selection {background:var(--gold);color:var(--cocoa)}
+:focus-visible {outline-color:var(--gold)}
+.navbar,.footer,.arrival {
+  background:var(--claret);
+  color:var(--ivory);
+}
+.navbar {--ink:var(--ivory);border-bottom:1px solid #be9e6159}
+.navbar .brand,.company-nav .menu-toggle span {color:var(--gold)}
+.anniversary {border-color:#be9e6180}
+.navbar .brand img,.arrival-mark img,.footer .wordmark img,.footer .highland-mark,
+.hero-copy h1 .highland-mark {filter:url(#highland-gold)}
+.navbar .enquire span,.wa-chat {background:var(--gold);color:var(--claret);border-color:var(--champagne)}
+.navbar .company-nav :is(a,button):hover {color:var(--champagne)}
+.wa-chat:is(:hover,:focus-visible) {background:var(--champagne);color:var(--claret)}
+.arrival,.legacy-hero {
+  background:radial-gradient(ellipse at 50% 45%,var(--wine),#48090c 58%,var(--claret));
+}
+.arrival-mark span {color:var(--champagne)}
+.arrival-mark span::before,.arrival-mark span::after {background:var(--gold)}
+.legacy-hero {
+  --bronze:var(--gold);
+  color:var(--ivory);
+}
+.legacy-hero::before,.arrival::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.61' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  opacity:.06;
+}
+.rings path {stroke:var(--gold);stroke-opacity:.24}
+.rings path.decade {stroke-opacity:.44}
+.rings circle {fill:var(--champagne);stroke:var(--gold)}
+.legacy-hero .milestone-ring {border-color:#be9e6199}
+.legacy-hero .milestone-ring button:not([aria-pressed=true]) {
+  color:var(--claret);background:var(--gold);border:1px solid #dbbf86;
+}
+.legacy-hero .milestone-ring button:is(:hover,.preview-year,[aria-pressed=true]) {
+  background:var(--wine);color:var(--ivory);box-shadow:0 0 0 2px var(--gold);
+}
+.legacy-number,.chapter-text time {color:var(--gold)}
+.legacy-number sup,.legacy-intro .folio,.chapter-fact,.legacy-hero .now-index {color:var(--champagne)}
+.story .legacy-intro em,.story .chapter-text h2,.legacy-hero .now strong {color:var(--ivory)}
+.story .chapter-copy,.legacy-hero .now,.legacy-intro p:last-child {color:#f5e6ce}
+.chapter-controls button {background:transparent;border-color:var(--gold);color:var(--champagne)}
+.chapter-controls button:enabled:hover {background:var(--gold);color:var(--claret)}
+.legacy-hero .print,.legacy-hero .life-photos div,.legacy-hero .year-photo,
+.legacy-hero .mill-origin img {border-color:var(--champagne)}
+.legacy-hero .print {background:var(--champagne);box-shadow:0 10px 26px #18020357}
+.legacy-hero .print span {background:#3a0204ed;color:var(--ivory)}
+.legacy-hero .print span:before {color:var(--champagne)}
+.legacy-hero .print.year-match {border-color:var(--gold);box-shadow:0 0 0 2px var(--ivory),0 14px 32px #24040566}
+.legacy-hero .print.year-match span {background:var(--wine)}
+.project-card {background:#fff9ef;color:var(--wine);border-color:var(--gold);box-shadow:0 15px 46px #21030666}
+.project-card .details small {background:var(--wine);color:var(--ivory)}
+.project-card .details .location,.details .hero-cta span {color:var(--gold-ink)}
+.project-card .details .summary {color:#523636}
+.project-card button {background:var(--ivory);color:var(--wine)}
+.project-card button:hover {background:var(--wine);color:var(--ivory)}
+#directory {background:#fff9ef}
+#directory .highland-mark,.enquiry-banner img {filter:sepia(.65) saturate(1.6)}
+.footer {--paper:var(--claret);--muted:var(--champagne);--rule:#be9e6159}
+.footer .email-line {border-color:var(--gold)}
+.footer input::placeholder {color:var(--champagne)}
+.footer a:hover,.footer dt {color:var(--gold)}
+
+.story .chapter-controls .overview {color:var(--champagne)}
+.story .chapter-controls .overview:hover {color:var(--claret)}
+.legacy-hero :focus-visible,.navbar :focus-visible,.footer :focus-visible {outline-color:var(--champagne)}

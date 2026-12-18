@@ -1,0 +1,37 @@
+/* Shared wordmark for headings, navigation and running text. */
+img.highland-mark {
+  display:inline-block;
+  width:auto;
+  height:.72em;
+  vertical-align:baseline;
+}
+/* White wordmarks over the Mayfields render. */
+.hero-copy h1 .highland-mark {
+  filter:brightness(0) invert(1);
+}
+.enquiry-banner img {
+  background:rgba(255,255,255,.91);
+  box-shadow:0 0 0 8px rgba(255,255,255,.91);
+}
+.hero-copy h1 .highland-mark {
+  display:block;
+  width:1.86em;
+  height:auto;
+  margin:0 0 .16em .045em;
+}
+.project-copy h2 .highland-mark,#homes-title .highland-mark {
+  display:block;
+  width:2.25em;
+  height:auto;
+  margin:0 auto .18em;
+}
+#homes-title .highland-mark {margin-left:0}
+.legacy-copy h1 .highland-mark {display:block;width:3.35em;height:auto;margin:.24em 0 .16em}
+.legacy-copy p .highland-mark {height:.86em}
+#directory a .highland-mark,.footer label .highland-mark {height:.57em}
+.label .highland-mark {height:.95em;margin-right:-.65em}
+@media (max-width:380px){
+  #directory a .highland-mark {height:.46em}
+  #contact .label {gap:.65em}
+  #contact .label .highland-mark {margin-right:0}
+}

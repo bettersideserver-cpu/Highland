@@ -1,0 +1,114 @@
+/* Homepage hero: the township film. The park is live and the tower stands from the
+   first frame; every other building rises from open ground at the same moment, first
+   as line art, then built. */
+.township {
+  --start:2.45s; /* The logo intro uncovers the page at about 2.3s. */
+  --go:calc(var(--start) + .8s); /* When the line art starts to rise. */
+  --then:calc(var(--go) + 4s); /* When the drawings start to turn into buildings. */
+  /* Never taller than 64vw, so covering the window crops at most 6% off each side of the film. */
+  --H:min(64vw,max(560px,calc(100vh - var(--header-height))));
+  --H:min(64vw,max(560px,calc(100svh - var(--header-height)),min(48vw,calc(112svh - var(--header-height)))));
+  --hero-serif:Estate,"Cormorant Garamond",Georgia,serif;
+  --hero-sans:Text,Poppins,"Segoe UI",sans-serif;
+  position:relative;isolation:isolate;overflow:hidden;
+  margin-top:var(--header-height);height:var(--H);
+  container-type:size;
+  color:var(--forest);background:#c9c4c4;
+}
+
+/* The view is the window; the stage is the 16:9 film frame, scaled to cover it.
+   Film and plots share the stage box, so they stay registered at every size. */
+.township-view {position:absolute;inset:0;overflow:hidden;container-type:size}
+.township-stage {
+  --sw:max(100cqw,177.778cqh);
+  --sh:calc(var(--sw) * .5625);
+  --over-x:calc(var(--sw) - 100cqw);
+  /* On wide windows trim the sky first (up to a tenth), then the foreground. */
+  --trim:min(calc(var(--sh) - 100cqh),calc(var(--sh) * .1));
+  position:absolute;left:0;top:calc(var(--trim) * -1);
+  width:var(--sw);height:var(--sh);
+  transform:translateX(calc(var(--over-x) * -.5));
+  background:url(hero/ground.jpg) 0 0/100% 100% no-repeat; /* Tower on open ground, shown while the film loads. */
+}
+.township-film {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+
+/* Plots: the same view with the ground still empty. Each one covers a building and is
+   cleared from the ground up along a crisp edge, so the building goes up floor by floor.
+   All five start on the same frame and top out on the same frame.
+   Under each plot lies a draft, the same building as a pencil drawing. Clearing the plots
+   draws all five; then the drafts are cleared the same way and the buildings stand. */
+.township-plot {
+  position:absolute;display:block;max-width:none;pointer-events:none;-webkit-user-select:none;user-select:none;
+  -webkit-mask:linear-gradient(to top,transparent 49.2%,#000 50.8%) 0 0/100% 210% no-repeat;
+  mask:linear-gradient(to top,transparent 49.2%,#000 50.8%) 0 0/100% 210% no-repeat;
+  animation:township-rise 3.5s cubic-bezier(.3,.25,.5,.95) var(--go) both;
+}
+.township-plot.plot-draft {animation:township-rise 5s cubic-bezier(.3,.25,.5,.95) var(--then) both}
+/* On a replay the buildings first dissolve back to open ground; the drafts wait under it. */
+.township.is-again .township-plot {animation:township-clear .5s ease both,township-rise 3.5s cubic-bezier(.3,.25,.5,.95) var(--go) both}
+.township.is-again .township-plot.plot-draft {animation:township-rise 5s cubic-bezier(.3,.25,.5,.95) var(--then) both,township-wait .5s}
+.plot-apartments {left:0.0%;top:30.093%;width:38.385%;height:27.5%}
+.plot-office {left:67.76%;top:26.852%;width:30.677%;height:42.963%}
+.plot-hotel {left:27.969%;top:46.389%;width:22.708%;height:21.944%}
+.plot-mall {left:48.75%;top:48.056%;width:36.302%;height:25.0%}
+.plot-gate {left:0.0%;top:51.204%;width:47.865%;height:29.537%}
+.draft-apartments {left:0.0%;top:31.389%;width:36.146%;height:25.093%}
+.draft-office {left:67.969%;top:30.741%;width:30.156%;height:38.704%}
+.draft-hotel {left:28.177%;top:47.13%;width:17.812%;height:20.833%}
+.draft-mall {left:54.115%;top:48.426%;width:30.729%;height:22.963%}
+.draft-gate {left:0.0%;top:52.315%;width:45.625%;height:26.944%}
+
+@keyframes township-rise {to {-webkit-mask-position:0 100%;mask-position:0 100%;visibility:hidden}}
+@keyframes township-clear {from {opacity:0}}
+@keyframes township-wait {from,to {visibility:hidden}}
+
+/* 30+ Years */
+.township .township-title {
+  --sh:max(56.25cqw,100cqh);
+  --sky:calc(var(--sh) * .265 - min(var(--sh) - 100cqh,var(--sh) * .1)); /* clear sky above the roofline */
+  position:absolute;z-index:2;left:var(--gutter);top:calc(var(--sky) * .19);
+  display:flex;align-items:baseline;gap:.15em;margin:0;
+  font:500 min(calc(var(--sky) * .76),11.5cqw)/.74 var(--hero-serif);letter-spacing:-.045em;
+  font-variant-numeric:lining-nums;color:var(--forest);white-space:nowrap;
+  animation:township-title-in 1.1s var(--glide) var(--start) both;
+}
+.township-figure {display:flex;align-items:flex-start}
+.township-figure sup {font-size:.42em;line-height:1;margin:.02em 0 0 .13em;color:var(--bronze);vertical-align:baseline;letter-spacing:0}
+.township-years {font:500 .125em/1 var(--hero-sans);letter-spacing:.36em;text-transform:uppercase}
+
+@keyframes township-title-in {from {opacity:0;transform:translateY(.12em)}}
+
+/* Until the plots have loaded the film stays hidden, so no building shows before it rises.
+   The stage backdrop keeps the tower on screen meanwhile. */
+.township.is-loading .township-film,.township.is-loading .township-plot {visibility:hidden}
+.township.is-loading .township-plot {animation-play-state:paused}
+
+/* Paused while offscreen or in a hidden tab; reset before each replay. */
+.township.is-resting,.township.is-resting * {animation-play-state:paused}
+.township.is-reset,.township.is-reset * {animation:none!important}
+.township.is-rebuild .township-plot {animation:none!important}
+
+/* Portrait windows: covering the window would crop the outer buildings out of the build,
+   so the film is shown whole, edge to edge, with the title above it. */
+@media (max-aspect-ratio:1/1) {
+  .township {height:auto;container-type:inline-size;background:var(--linen)}
+  .township .township-title {position:static;padding:.36em var(--gutter) .3em;font-size:clamp(72px,25vw,230px)}
+  .township-view {position:relative;inset:auto;aspect-ratio:16/9;background:#c9c4c4}
+}
+
+/* Reduced motion: nothing rises. The finished township is shown as a still. */
+@media (prefers-reduced-motion:reduce) {
+  .township-plot {display:none}
+  .township .township-title {animation:none}
+  .township-stage {background:none}
+  .township.is-loading .township-film {visibility:visible}
+}
+
+/* Browsers without container units: plain cover film of the finished township. */
+@supports not (width:1cqw) {
+  .township-stage {inset:0;width:100%;height:100%;transform:none;background:none}
+  .township.is-loading .township-film {visibility:visible}
+  .township-film {object-position:50% 100%}
+  .township-plot {display:none}
+  .township .township-title {top:clamp(18px,3vw,54px);font-size:clamp(64px,10vw,170px)}
+}

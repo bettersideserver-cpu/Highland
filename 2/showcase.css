@@ -1,0 +1,117 @@
+.match-head {display:flex;align-items:center;gap:20px;padding:48px 0 26px}
+.story .match-head h3 {font-size:clamp(30px,3vw,64px);margin-right:auto}
+.match-head button.clear {border-bottom:1px solid}
+.dismiss {font:28px Arial;width:40px}
+.match-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;padding-bottom:38px}
+.match-list a {display:block;max-width:640px;text-decoration:none}
+.match-list figure {overflow:hidden;background:var(--paper);aspect-ratio:1.8}
+.match-list img {width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.match-list a:hover img {transform:scale(1.06)}
+.match-list small {display:block;color:var(--muted);margin:18px 0 6px}
+.match-list strong {font:500 clamp(26px,2.2vw,44px)/1.1 var(--serif);letter-spacing:-.04em;display:flex;justify-content:space-between;align-items:center}
+.match-list strong:after {content:"↗";font:20px Arial}
+.showcase,#projects {--ease:cubic-bezier(.22,.7,.2,1);--side:clamp(22px,6vw,140px)}
+@keyframes lift {from{opacity:0;transform:translateY(22px)}}
+@media(prefers-reduced-motion:no-preference){
+ .match-list a {animation:lift .7s var(--ease) both}
+}
+@media(max-width:740px){
+ .match-head {gap:10px;padding:28px 0}
+ .story .match-head h3 {font-size:28px}
+ .match-head button.clear {letter-spacing:0;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+ .showcase *,#projects * {transition:none!important;animation:none!important}
+}
+.kicker,.space-preview span,.match-head .clear,.match-list small {font:500 clamp(10px,.8vw,16px)/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.kicker {display:flex;align-items:center;gap:16px;letter-spacing:.25em}
+.kicker:before {content:"";width:48px;height:1px;background:#d4b579}
+
+.showcase {
+  position:relative;isolation:isolate;overflow:hidden;container-type:size;
+  margin-top:var(--header-height);height:max(480px,calc(100svh - var(--header-height)));
+  color:white;text-align:center;touch-action:pan-y pinch-zoom;
+  background:radial-gradient(ellipse 64% 55% at 48% 40%,#8e94bc,#446799 63%,#3a0204);
+}
+.showcase-views,.showcase:after,.showcase-views img {position:absolute;inset:0;width:100%;height:100%}
+.showcase-views {transform:translateY(var(--shift,0px));z-index:-2}
+.showcase-views img {object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity 1.2s}
+.showcase-views img:first-child {
+  width:max(100vw,144cqh);height:auto;left:50%;translate:-50% 0;
+  top:calc(35cqh - max(8.8vw,12.67cqh));
+  mask-image:linear-gradient(transparent,#000 15.5%);
+}
+.showcase-views img[aria-hidden=false] {opacity:1}
+.showcase:after {content:"";z-index:-1;background:linear-gradient(#3a02044d,transparent 44%,transparent 55%,#3a0204b8 82%,#3a0204f5 100%);transition:background-color .9s}
+.showcase:has(.showcase-views img:first-child[aria-hidden=true]):after {background-color:#3a020450}
+.showcase-copy {position:absolute;top:7%;width:100%;text-shadow:0 2px 25px #3a020430;pointer-events:none}
+.showcase-copy p,.showcase-action a {font:500 clamp(10px,.8vw,16px)/1.5 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.showcase-copy p {display:flex;justify-content:center;align-items:center;gap:1.6em}
+.showcase-copy p:before,.showcase-copy p:after {content:"";height:1px;width:4vw;background:#efd3a7}
+.story .showcase h1 {font:500 min(13.8vw,25cqh)/1 var(--serif);letter-spacing:.015em;text-transform:uppercase;margin-top:.02em}
+.showcase-action {position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%}
+.showcase-action p {font:500 clamp(18px,1.6vw,36px)/1.25 var(--serif);text-shadow:0 1px 6px #3a0204,0 1px 12px #3a0204}
+.showcase-action a {display:inline-flex;align-items:center;gap:22px;margin-top:2.4cqh;letter-spacing:.16em;padding:14px 26px;background:#fffdf6;color:#581315;transition:.5s}
+.showcase-action a span {font:21px Arial;transition:.55s}
+.showcase-action a:hover {text-decoration:none;background:#f3dfbf}
+.showcase-action a:hover span {transform:rotate(45deg)}
+.view-strip,.view-controls {position:absolute;bottom:6%;display:flex;align-items:center;gap:10px}
+.view-strip {left:var(--edge)}
+.view-strip button {width:clamp(36px,3.4vw,80px);height:44px;font-size:clamp(12px,.9vw,18px);border-bottom:1px solid #ffffff70;color:#ffffffa8;transition:.6s}
+.view-strip button:is([aria-pressed=true],:hover) {border-color:#ffe3ad;color:white}
+.view-controls {right:max(7vw,90px)}
+.view-controls button {width:44px;height:44px;border:1px solid #ffffffa3;border-radius:50%;font:22px Arial;transition:.5s}
+.view-controls button:hover {color:#3a0204;background:white}
+.view-name {position:absolute;clip-path:inset(50%)}
+.showcase :focus-visible {outline-color:white}
+@media(max-aspect-ratio:5/4) {
+ .showcase-copy {top:11%}
+ .story .showcase h1 {margin-top:.13em;font-size:14vw}
+}
+@media(max-width:900px){
+ .showcase-action {bottom:18%}
+ .view-strip,.view-controls {bottom:4%;gap:6px}
+ .view-controls {right:76px}
+ .view-controls button {width:38px;height:38px}
+ .view-strip button {width:30px}
+ .showcase:after {background:linear-gradient(#3a020433,transparent 48%,#3a0204b8 71%,#3a0204f7)}
+}
+@media(max-width:600px){
+ .showcase-copy {top:14%}
+ .showcase-copy p {letter-spacing:.16em;gap:10px;font-size:9px}
+ .story .showcase h1 {font-size:14.6vw;margin-top:.24em}
+ .showcase-action p {font-size:clamp(15px,4.4vw,20px)}
+ .showcase-views img:first-child {width:max(143cqh,100vw);top:20cqh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .showcase-views {animation:approach 4.5s 2.25s var(--ease) both;transform-origin:50% 38%}
+ .showcase-copy {animation:sky-title 1.9s 2.7s var(--ease) both}
+ .showcase-action,.view-strip,.view-controls {animation:rise 1.1s 3.3s var(--ease) both}
+ @keyframes approach {from{scale:1.13}}
+ @keyframes sky-title {from{opacity:0;translate:0 4vh;scale:.9;clip-path:inset(0 0 100%)}to{clip-path:inset(0 0 -12%)}}
+ @keyframes rise {from{opacity:0;translate:0 18px}}
+}
+
+/* Keep the outgoing photograph beneath the dissolve. The masked skyline
+   always sits below the full frames so its sky remains visible on return. */
+.showcase-views img {transition:opacity 1.8s ease-in-out}
+.showcase-views img.departing {z-index:1;transition:opacity 0s 1.8s;opacity:0}
+.showcase-views img[aria-hidden=false] {z-index:2}
+.showcase-views img:first-child {z-index:0;opacity:1;transform-origin:center 16%}
+.showcase-views:has(img:first-child[aria-hidden=false]) img.departing {transition:opacity 1.8s ease-in-out}
+.showcase:after {transition:background-color 1.8s}
+.view-strip button {position:relative}
+.view-strip button[aria-pressed=true] {border-color:#ffffff70}
+.view-strip i {position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:#ffe3ad;transform:scaleX(0);transform-origin:left}
+.view-controls .view-toggle {display:grid;place-items:center;border-color:transparent}
+.view-toggle:before {content:"";height:13px;width:5px;border-inline:2px solid currentColor}
+.view-toggle.stopped:before {width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0}
+@media(max-width:365px){
+ .view-strip {left:10px;gap:1px}
+ .view-controls {right:62px;gap:2px}
+ .view-controls button {width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+ .showcase-views img,.showcase:after {transition:none!important}
+ .view-strip i {display:none}
+}

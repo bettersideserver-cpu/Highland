@@ -1,0 +1,192 @@
+/* The timeline and its decorative engraving share the same centre. */
+.legacy-hero {
+  --foil:linear-gradient(118deg,#a77b3d 0%,#f4d799 22%,#fff1c8 32%,#c99a53 52%,#ffe5a5 73%,#b7833e);
+  --pad:clamp(2px,.19vw,5px);
+  background:
+    radial-gradient(ellipse 29% 55% at 50% 46%,#701828 0%,#4b0816 49%,transparent 88%),
+    linear-gradient(118deg,transparent 8%,#ffb96112 24%,transparent 38% 72%,#e7904910 83%,transparent),
+    radial-gradient(ellipse at 50% 40%,#5b101b,#360611 66%,#1c0208);
+}
+.legacy-hero::before {opacity:.105}
+.legacy-hero .rings path {stroke-opacity:.12}
+.legacy-hero .rings path.decade {stroke-opacity:.32}
+@media (min-width:861px) and (aspect-ratio > 1/1) {
+  .legacy-hero .milestone-ring {border-color:transparent}
+  .legacy-hero .halo {
+    position:absolute;left:50%;top:47%;translate:-50% -50%;z-index:0;
+    width:min(38vw,calc(var(--H)*.74));height:73%;pointer-events:none;
+    border-radius:50%;
+    box-shadow:0 0 0 3px #30040a,0 0 0 4px #dba9604d,0 0 25px #16000280,
+      inset 0 0 28px #ffb75b22,inset 0 0 0 1px #ffdf9a80;
+  }
+  .halo::before {
+    content:"";position:absolute;inset:0;
+    background:url(medallion.svg) center/100% 100% no-repeat;
+    opacity:.52;
+  }
+  .legacy-hero .rings {
+    mask-image:radial-gradient(ellipse min(18.25vw,var(--H)*.355) calc(var(--H)*.35) at 50% 48%,#0003 60%,#0005 99%,black 108%);
+  }
+}
+.legacy-hero .milestone-ring button {border-radius:2px}
+.legacy-hero .milestone-ring button:not([aria-pressed=true]) {
+  background:linear-gradient(115deg,#4b0e12,#310307);
+  border-color:#cfaa67;color:#ffe7b2;
+  box-shadow:0 2px 7px #16000280;
+}
+.legacy-hero .milestone-ring button:is(:hover,.preview-year,[aria-pressed=true]) {
+  background:var(--foil);color:#300305;border-color:#fff0bd;
+  box-shadow:0 0 0 2px #49080e,0 0 0 3px #ddb668;
+}
+.legacy-hero .legacy-number,.legacy-hero .chapter-text time {
+  color:#efce8a;
+  filter:drop-shadow(0 2px 0 #7c4019) drop-shadow(0 7px 9px #28000baa);
+}
+@supports (background-clip:text) {
+  .legacy-hero .legacy-number,.legacy-hero .chapter-text time {
+    background:var(--foil);background-clip:text;color:transparent;
+  }
+}
+/* Leave room for the serif overhang within the gold text mask. */
+.legacy-hero .legacy-number,.legacy-hero .chapter-text time {padding-inline:.08em}
+.legacy-intro .folio {color:#f5d79c;letter-spacing:.28em;gap:1.1em}
+.legacy-intro .folio::before,.legacy-intro .folio::after {
+  width:5em;height:1em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 12'%3E%3Cpath fill='%23eac688' d='M0 6L46 5.25 51 6 46 6.75ZM51 6L57 2 63 6 57 10Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.legacy-intro .folio::after {transform:scaleX(-1)}
+.story .legacy-hero .legacy-intro em {letter-spacing:-.035em;color:#fff2d8;font-weight:300;margin:.18em 0 .32em}
+.legacy-hero .legacy-intro p:last-child {color:#f4dfc9;max-width:38ch;line-height:1.6}
+.legacy-hero .chapter-controls button:not(.overview) {
+  background:#39050a88;border-color:#cead72;color:#ffe3ac;
+  box-shadow:inset 0 0 0 3px #40060a,inset 0 0 0 4px #d2aa634d;
+}
+.legacy-hero .chapter-controls button:not(.overview):enabled:hover {background:var(--foil);color:#310306}
+.legacy-hero .print,.legacy-hero .life-photos div,.legacy-hero .mill-origin img,.legacy-hero .year-photo {
+  border-color:#e7c68b;
+  box-shadow:0 0 0 1px #663716,0 0 0 1.5px #eed397cc,0 4px 7px #1b000985,0 19px 32px -6px #120006cf;
+}
+.legacy-hero .print {background:var(--foil);border-color:transparent}
+.legacy-hero .print::after,.legacy-hero .life-photos div::after {
+  content:"";position:absolute;inset:3px;border:1px solid #fff3cb91;box-shadow:0 0 0 3px #27090238,inset 0 0 18px #391b0b28;
+  border-radius:inherit;pointer-events:none;
+}
+.legacy-hero .now strong {color:#ffe2a6}
+
+
+/* Gold leaf on either side of the anniversary mark. */
+.legacy-number::before,.legacy-number::after {
+  content:"";position:absolute;top:14%;right:102%;width:.28em;height:.71em;
+  background:url(laurel.svg) center/contain no-repeat;opacity:.65;pointer-events:none;
+}
+.legacy-number::after {right:auto;left:108%;transform:scaleX(-1)}
+.legacy-hero .legacy-number sup {color:#ffe4a6;left:95%;top:.28em;font-size:.24em}
+.legacy-hero .project-card {
+  background:linear-gradient(135deg,#fffcf5,#fbefda);
+  border:1px solid #ecc988;outline:1px solid #ffdf9b;outline-offset:3px;
+  box-shadow:0 0 0 4px #46101b,0 18px 58px #160109c9;
+}
+.project-card .details small {
+  color:#ffeab8;background:linear-gradient(115deg,#3c0612,#691727);
+  border:1px solid #e7c483;letter-spacing:.18em;border-radius:1px;
+}
+.project-card .details h2 {color:#460b18;font-style:italic;letter-spacing:-.025em;text-wrap:balance}
+.project-card .details .summary {color:#50362f}
+.legacy-hero .project-card button {z-index:1;border:1px solid #d7b773}
+.legacy-hero .print span {
+  color:#ffe1a0;border-radius:1px;
+  background:linear-gradient(100deg,#26030bf2,#470918ed);
+  box-shadow:0 0 0 1px #f5ce857d,0 2px 8px #2001065c;
+}
+.legacy-hero .print span::before {color:#f4dfbf}
+@media (min-width:861px) and (aspect-ratio > 1/1) and (prefers-reduced-motion:no-preference) {
+  @supports (offset-path:ellipse(50% 50% at 50% 50%)) {
+    .halo::after {
+      content:"";position:absolute;left:0;top:0;width:19%;height:9%;
+      background:radial-gradient(ellipse,#fff8d8 1%,#ffd37e99 6%,#ffa43433 30%,transparent 70%),
+        radial-gradient(ellipse 50% 4%,#fff6c9,#ffd37100);
+      offset-path:ellipse(50% 50% at 50% 50%);
+      animation:halo-light 22s linear infinite;
+    }
+    @keyframes halo-light {to {offset-distance:100%}}
+  }
+  .legacy-hero .legacy-number {
+    background-size:160% 100%;
+    animation:foil-light 9s ease-in-out infinite alternate;
+  }
+  @keyframes foil-light {to {background-position:100% 0}}
+}
+
+
+/* Recessed arch pattern at the edges of the gallery. */
+.legacy-hero::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:url(arcade.svg) center / clamp(108px,10vw,192px);
+  mask-image:radial-gradient(ellipse 50% 80% at center,transparent 43%,black);
+  opacity:.084;
+}
+.legacy-hero .legacy-number {font-weight:400;letter-spacing:-.065em}
+.legacy-hero .legacy-intro em::after {
+  content:"";display:block;width:2.4em;height:.13em;margin:.32em auto .08em;
+  background:linear-gradient(90deg,transparent,#eac889,transparent) center/100% 1px no-repeat,
+    var(--foil) center/.32em 100% no-repeat;
+  clip-path:polygon(0 40%,43% 40%,50% 0,57% 40%,100% 40%,100% 60%,57% 60%,50% 100%,43% 60%,0 60%);
+}
+.legacy-hero :is(.print img,.travelling-photo,.project-card>img,.year-photo,.mill-origin img) {
+  filter:sepia(.16) saturate(.87) contrast(1.04) brightness(.98);
+}
+.legacy-hero .life-photos img {filter:sepia(.08) saturate(.9)}
+.legacy-hero.is-browsing .print:not(.in-preview) img {filter:sepia(.14) saturate(.66) brightness(.85)}
+.legacy-hero .milestone-ring button {
+  border-radius:2em;font-variant-numeric:lining-nums;
+  background-clip:padding-box;
+}
+.legacy-hero .milestone-ring button:not(.mill-origin) {
+  font:500 clamp(13px,1.05vw,20px)/1.25 var(--hero-serif);
+  font-variant-numeric:lining-nums;letter-spacing:.035em;
+}
+.legacy-hero .milestone-ring button:not(.mill-origin)::before,
+.legacy-hero .milestone-ring button:not(.mill-origin)::after {
+  content:"";position:absolute;width:.34em;height:.34em;top:50%;
+  translate:-50% -50%;left:0;rotate:45deg;
+  background:var(--foil);box-shadow:0 0 0 1px #5e361d;
+}
+.legacy-hero .milestone-ring button:not(.mill-origin)::after {left:100%}
+.legacy-hero .milestone-ring button.mill-origin {border-radius:2px}
+@media (min-width:861px) and (aspect-ratio > 1/1) {
+  .legacy-hero .milestone-ring button:not(.mill-origin) {padding:.12em .67em .18em}
+  /* Captions sit directly on the photographic prints. */
+  .legacy-hero .print::before {
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+    background:linear-gradient(var(--caption-direction,to top),#14020be8,transparent 39%);
+  }
+  .legacy-hero :is(.p1,.p3,.p4,.p5,.p6) {--caption-direction:to bottom}
+  .legacy-hero .print span {
+    z-index:2;box-shadow:none;padding:0;background:none;color:#fff2cc;
+    font:500 clamp(15px,1.35vw,26px)/1 var(--hero-serif);
+    font-variant-numeric:lining-nums;letter-spacing:.02em;gap:.42em;
+    text-shadow:0 1px 4px #18020b,0 0 9px #19020a;
+  }
+  .legacy-hero .print span::before {
+    font:500 clamp(8px,.58vw,12px)/1.4 var(--hero-sans);color:#fff8ed;letter-spacing:.16em;
+  }
+  .legacy-hero :is(.p1,.p2) span {gap:.2em}
+  .legacy-hero .p1 span {top:8%}
+  .legacy-hero .p2 span {bottom:8%;left:9%}
+  .legacy-hero .p9 span {left:50%;translate:-50%;white-space:nowrap}
+  .legacy-hero :is(.p1,.p2,.p9)::before {background:linear-gradient(var(--caption-direction,to top),#18030bf5,transparent 50%)}
+  .story .legacy-hero .legacy-intro em {font-size:min(3.42vw,calc(var(--H)*.063))}
+}
+
+
+@media (max-width:860px),(max-aspect-ratio:1/1) {
+  .legacy-hero .milestone-ring button {position:relative;inset:auto!important}
+  .legacy-hero .milestone-ring {gap:12px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .legacy-hero :is(.milestone-ring,.chapter-controls) button {
+    transform:translate(var(--pull-x,0px),var(--pull-y,0px));
+    transition:transform .42s cubic-bezier(.2,.75,.2,1),scale .3s,box-shadow .35s;
+  }
+}
+

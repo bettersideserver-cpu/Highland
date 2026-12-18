@@ -1,0 +1,98 @@
+/* White surfaces and black type. Keep photography in its original colours. */
+:root {
+  --wine:#161616;--claret:#101010;--cocoa:#000;
+  --gold:#bbb;--champagne:#eee;--ivory:#fff;--gold-ink:#393939;
+}
+::selection {color:white;background:#222}
+body,.navbar,.arrival,#directory {background:#fff;color:#121212}
+.navbar,#directory {--ink:#111;--rule:#ddd;--muted:#555}
+.navbar {border-color:#ddd}
+.navbar .brand,.company-nav .menu-toggle span,.arrival-mark span {color:#111}
+.navbar .brand img,.arrival-mark img,#directory .highland-mark {filter:brightness(0)}
+.anniversary {border-color:#aaa}
+.navbar .enquire span,.wa-chat,.wa-chat span {background:#111;color:white;border-color:white}
+.wa-chat {box-shadow:0 5px 20px #0003}
+.wa-chat:is(:hover,:focus-visible) {background:white;color:#111;border-color:#111}
+.navbar .company-nav :is(a,button):hover {color:#626262}
+
+dialog::backdrop,#directory::backdrop,#enquiry::backdrop {background:#0008}
+.arrival-mark span::before,.arrival-mark span::after {background:#555}
+.footer {--rule:#454545;color:white;background:#101010}
+.footer .wordmark img,.footer .highland-mark,.hero-copy h1 .highland-mark {filter:brightness(0) invert(1)}
+.legacy-hero :focus-visible,.navbar :focus-visible {outline-color:#444}
+.legacy-hero {
+  --foil:linear-gradient(115deg,#111 12%,#494949 31%,#060606 53%,#303030 74%,#111);
+  --bronze:#171717;
+  background:#fff;
+  color:#131313;
+}
+.legacy-hero::before,.arrival::before {display:none}
+.legacy-hero::after {filter:brightness(0);opacity:.055}
+.legacy-hero .rings path {stroke:#202020;stroke-opacity:.16}
+.legacy-hero .rings path.decade {stroke-opacity:.29}
+.legacy-hero .rings circle {fill:#111;stroke:#555}
+.legacy-hero .halo {
+  box-shadow:0 0 0 3px #fff,0 0 0 4px #0003,0 8px 32px #0001,inset 0 0 28px #00000008;
+}
+.halo::before,.legacy-number::before,.legacy-number::after,
+.legacy-intro .folio::before,.legacy-intro .folio::after {filter:brightness(0)}
+.halo::before {opacity:.48}
+.halo::after {filter:grayscale(1) invert(1);opacity:.78}
+.legacy-hero .legacy-number,.legacy-hero .chapter-text time {filter:none}
+.legacy-hero .legacy-number sup,.legacy-intro .folio,.story .legacy-hero .legacy-intro em,
+.story .chapter-text h2,.legacy-hero .now strong,.legacy-hero .chapter-fact {color:#111}
+.legacy-hero .legacy-intro em::after {filter:brightness(0)}
+.legacy-hero .legacy-intro p:last-child,.story .chapter-copy,.legacy-hero .now,.legacy-hero .now-index {color:#111}
+.legacy-hero .milestone-ring button:not([aria-pressed=true]) {
+  color:#111;background:white;border-color:#333;box-shadow:0 2px 6px #0002;
+}
+.legacy-hero .milestone-ring button:not(.mill-origin)::before,
+.legacy-hero .milestone-ring button:not(.mill-origin)::after {box-shadow:0 0 0 1px white}
+.legacy-hero .milestone-ring button:is(:hover,.preview-year,[aria-pressed=true]) {
+  color:white;background:#111;border-color:white;box-shadow:0 0 0 1px black,0 3px 8px #0002;
+}
+.legacy-hero .chapter-controls button:not(.overview) {
+  color:#111;background:white;border-color:#333;box-shadow:inset 0 0 0 3px white,inset 0 0 0 4px #ddd;
+}
+.story .chapter-controls .overview {color:#111}
+.story .chapter-controls .overview:hover,.legacy-hero .chapter-controls button:not(.overview):enabled:hover {
+  background:#111;color:white;box-shadow:none;
+}
+.legacy-hero .print,.legacy-hero .life-photos div,.legacy-hero .mill-origin img,.legacy-hero .year-photo {
+  border-color:white;background:white;filter:none;
+  box-shadow:0 0 0 1px #0003,0 3px 7px #0002,0 16px 25px -8px #0004;
+}
+.legacy-hero .print::after,.legacy-hero .life-photos div::after {
+  border-color:#ffffff8a;box-shadow:0 0 0 3px #0002,inset 0 0 16px #0002;
+}
+.legacy-hero .print img,.legacy-hero .life-photos img {filter:none}
+.legacy-hero.is-browsing .print:not(.in-preview) img {filter:brightness(.82)}
+.legacy-hero .travelling-photo,.legacy-hero .project-card>img {filter:none}
+.legacy-hero .print::before {background:none}
+.legacy-hero .print span,.legacy-hero .print.year-match span {
+  color:#000;background:#fffffff5;padding:.23em .48em;border-radius:2px;
+  box-shadow:0 1px 5px #0002;text-shadow:none;
+}
+.legacy-hero .print span::before {color:#111}
+@media (min-width:861px) and (aspect-ratio > 1/1) {
+  .legacy-hero .print::before {display:none}
+  .legacy-hero .print span {font-size:clamp(14px,1.14vw,22px)}
+  .legacy-hero .print span::before {letter-spacing:.09em}
+}
+.legacy-hero .print.year-match {border-color:#141414;box-shadow:0 0 0 2px white,0 12px 22px #0004}
+.legacy-hero .project-card {
+  background:white;color:#111;border-color:#222;outline-color:#555;
+  box-shadow:0 0 0 4px white,0 20px 52px #0004;
+}
+.project-card .details small {background:#111;color:white;border-color:white}
+.project-card .details h2,.project-card .details .summary,.project-card .details .hero-cta {color:#171717;border-color:#555}
+.legacy-hero .project-card button {border-color:#ddd}
+
+
+#projects,.story .inspiration,#enquiry {background:#fff;color:#111}
+#projects .folio,#projects #spaces-heading em,.space-panels button,.space-panels sup,
+.match-list small,.design-copy em,.story .inspiration-note p,#directory nav small,
+#enquiry h2 em,#enquiry label small,#enquiry form p {color:#111}
+.space-panels button {border-color:#ddd}
+.space-preview::after {background:linear-gradient(transparent 68%,#000a)}
+.footer .links .portfolio-frame img,.story .aerial img:first-child {filter:none}
